@@ -1,0 +1,47 @@
+% !TeX program = xelatex
+% Biên dịch từ thư mục chứa main.tex; xem README.md.
+\documentclass[12pt,a4paper]{article}
+\input{config/metadata}
+\input{config/preamble}
+
+\begin{document}
+\input{frontmatter/cover}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\ifReportFigures
+  \ReportListOfFigures
+\fi
+\ifReportTables
+  \ReportListOfTables
+\fi
+\ifReportGlossary
+  \input{frontmatter/symbols}
+\fi
+
+\clearpage
+\pagenumbering{arabic}
+\input{chapters/01_gioi_thieu}
+\input{chapters/02_co_so_ly_thuyet}
+\input{chapters/03_phan_tich_thiet_ke}
+\input{chapters/04_cai_dat_kiem_thu}
+\input{chapters/05_thuc_nghiem_danh_gia}
+\input{chapters/06_ket_luan}
+
+\ReportSection{Phân công công việc}\label{sec:phan-cong}
+\input{tables/phan_cong}
+
+\ifReportReferences
+  \clearpage
+  \phantomsection\addcontentsline{toc}{section}{Tài liệu tham khảo}
+  \bibliographystyle{unsrt}
+  \bibliography{references}
+\fi
+
+\appendix
+\input{appendices/huong_dan_tai_lap}
+\ifReportSupplement
+  \input{appendices/bai_bo_sung}
+\fi
+\end{document}

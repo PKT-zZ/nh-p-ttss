@@ -1,0 +1,57 @@
+% Tệp minh họa cú pháp; KHÔNG được nạp trong main.tex/PDF chính.
+% Có thể \input{examples/thanh_phan} trong một bản sao để xem thử.
+\ReportSection{Ví dụ sử dụng các thành phần}
+
+\subsection*{Công thức và tham chiếu}
+% Thay công thức minh họa bằng công thức thực, ghi nguồn nếu cần.
+\begin{equation}\label{eq:vi-du}
+  a+b=c.
+\end{equation}
+\EquationRef{eq:vi-du} minh họa cách tham chiếu công thức.
+
+\subsection*{Mã nguồn C++ và OpenMP}
+\begin{ReportCode}{Ví dụ cú pháp C++/OpenMP}{code:vi-du}
+// Chỉ minh họa cách trình bày, không phải cài đặt thuật toán của nhóm.
+#pragma omp parallel for
+for (int i = 0; i < n; ++i) {
+    // Bổ sung công việc độc lập theo chỉ số i sau khi đã xác minh.
+}
+\end{ReportCode}
+\CodeRef{code:vi-du} dùng Unicode, số dòng và tự ngắt trang.
+% Trích file thật đã sao chép vào template bằng đường dẫn tương đối:
+% \ReportCodeFile[firstline=1,lastline=30]{Tên đoạn trích}{code:trich}{code/file.cpp}
+% Không bọc ReportCode/ReportAlgorithm trong figure, table hoặc minipage.
+
+\subsection*{Mã giả}
+\begin{ReportAlgorithm}{Khung mã giả minh họa}{alg:vi-du}
+Đầu vào: [bổ sung sau]
+Đầu ra:  [bổ sung sau]
+§textbf«Bước 1»: [mô tả bước xử lý]
+§textbf«Bước 2»: [mô tả bước xử lý tiếp theo]
+Trả về: [kết quả]
+\end{ReportAlgorithm}
+\AlgorithmRef{alg:vi-du} là khối văn bản có số dòng, cho phép ngắt trang.
+% Dùng §textbf«nội dung» cho chữ đậm, §(a+b§) cho toán trong mã giả.
+
+\subsection*{Bảng trống để sử dụng khi có nội dung}
+\input{tables/mau_bang}
+\AlgorithmComparisonTable
+\RuntimeTable
+\PerformanceTable
+% Bảng dài: dùng longtable trực tiếp, không đặt trong table/ReportTableHere.
+% Dùng \endfirsthead / \endhead để lặp đầu bảng; \bottomrule ở cuối.
+
+\subsection*{Hình ảnh và sơ đồ}
+% Chỉ bỏ comment khi file hình thật đã có trong figures/.
+% \begin{figure}[htbp]
+%   \centering
+%   \caption{Tên hình}\label{fig:ten-hinh}
+%   \includegraphics[width=0.85\linewidth]{ten-hinh.pdf}
+% \end{figure}
+% \FigureRef{fig:ten-hinh}; \TableRef{tab:thoi-gian}; \ChapterRef{chap:thiet-ke}.
+% Biểu đồ: dùng nét liền/đứt, ký hiệu điểm, đơn vị và chú giải rõ khi in đen trắng.
+
+\subsection*{Tài liệu tham khảo}
+% Thêm nguồn THẬT vào references.bib, bật ReportReferencestrue rồi dùng:
+% \cite{key-nguon-thuc}
+% Không dùng \nocite{*} để đưa các nguồn chưa đọc vào danh mục.

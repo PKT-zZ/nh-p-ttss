@@ -1,0 +1,41 @@
+% Thông tin tập trung. Chỉ điền dữ kiện đã được xác minh.
+% Tên đề tài: tài liệu "Chủ đề phù hợp nhất.docx"; đối chiếu CONTEXT.md.
+\newcommand{\ReportTitle}{Histogram song song cho dữ liệu lớn}
+\newcommand{\ReportTitleCover}{HISTOGRAM SONG SONG CHO DỮ LIỆU LỚN}
+\newcommand{\UniversityName}{ĐẠI HỌC BÁCH KHOA HÀ NỘI}
+\newcommand{\FacultyName}{KHOA TOÁN - TIN}
+\newcommand{\CourseName}{TÍNH TOÁN SONG SONG}
+\newcommand{\CourseCode}{MI4364}
+% Người dùng xác nhận cùng giảng viên với OOP; họ tên từ bìa OOP.
+\newcommand{\InstructorName}{TS. Vũ Thành Nam}
+\newcommand{\ClassCode}{[Mã lớp TTSS]}
+\newcommand{\GroupNumber}{[Số nhóm TTSS]}
+\newcommand{\SubmissionPlace}{Hà Nội}
+\newcommand{\SubmissionDate}{[Tháng/năm nộp]}
+
+% Ba thành viên theo CONTEXT.md; chưa có họ tên/MSSV được xác minh.
+\newcommand{\StudentOneName}{[Họ và tên thành viên 1]}
+\newcommand{\StudentOneID}{[MSSV 1]}
+\newcommand{\StudentTwoName}{[Họ và tên thành viên 2]}
+\newcommand{\StudentTwoID}{[MSSV 2]}
+\newcommand{\StudentThreeName}{[Họ và tên thành viên 3]}
+\newcommand{\StudentThreeID}{[MSSV 3]}
+\newcommand{\ReportStudentRows}{%
+  \StudentOneName & \StudentOneID \\
+  \StudentTwoName & \StudentTwoID \\
+  \StudentThreeName & \StudentThreeID \\
+}
+% Chưa xác minh URL kho mã nguồn chung. Điền URL thật, không dùng URL mẫu.
+\newcommand{\RepositoryURL}{}
+
+% Danh mục hình chưa có dữ liệu: bật khi thêm hình có caption.
+\newif\ifReportFigures       \ReportFiguresfalse
+% Có ba bảng trống cần thiết nên bật danh mục bảng.
+\newif\ifReportTables        \ReportTablestrue
+\newif\ifReportGlossary      \ReportGlossaryfalse
+% Bật sau khi có nguồn thật trong references.bib và có lệnh \cite.
+\newif\ifReportReferences    \ReportReferencesfalse
+% Chưa xác minh bài tích vô hướng là yêu cầu chính thức: tắt mặc định.
+\newif\ifReportSupplement    \ReportSupplementfalse
+% Khung rỗng nối chương để tránh trang gần trắng; có thể bật khi viết.
+\newif\ifChapterOnNewPage    \ChapterOnNewPagefalse

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-04",
+  "pdf_pages": 6,
+  "pdf_sha256": "c52787b009059149866aab92a7e1550ea3c61af7dbe088072a5f87949b80c462",
+  "unchanged_source_files": 20,
+  "log_warnings": 0,
+  "visual_main_pages_reviewed": 6,
+  "visual_component_pages_reviewed": 5,
+  "portable_build_with_bibtex": "passed"
+}

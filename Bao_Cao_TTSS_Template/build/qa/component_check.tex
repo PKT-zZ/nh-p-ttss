@@ -1,0 +1,20 @@
+% Chỉ dùng kiểm tra kỹ thuật, không nạp vào main.tex.
+\documentclass[12pt,a4paper]{article}
+\input{config/metadata}
+\ReportReferencestrue
+\ReportSupplementtrue
+\input{config/preamble}
+\begin{document}
+\input{examples/thanh_phan}
+\ReportSection{Kiểm tra trích dẫn một nguồn có thật}
+Đề cương học phần đã được cung cấp: \cite{qa-syllabus}.
+\bibliographystyle{unsrt}
+\bibliography{build/qa/validation}
+\ReportSection{Kiểm tra tệp mã nguồn dài qua trang}
+\ReportCodeFile{Kiểm tra Unicode và dòng dài}{code:dai}{build/qa/long_code.cpp}
+\ReportSection{Kiểm tra mã giả dài qua trang}
+\input{build/qa/long_algorithm}
+\CodeRef{code:dai}; \AlgorithmRef{alg:dai}.
+\appendix
+\input{appendices/bai_bo_sung}
+\end{document}

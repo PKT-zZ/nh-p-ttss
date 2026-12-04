@@ -1,0 +1,4 @@
+This is BibTeX, Version 0.99e (MiKTeX 26.5)
+The top-level auxiliary file: build/qa/component_check.aux
+The style file: unsrt.bst
+Database file #1: build/qa/validation.bib

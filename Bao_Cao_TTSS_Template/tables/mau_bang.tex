@@ -1,0 +1,39 @@
+% Các định nghĩa bảng trống; chỉ xuất bảng khi gọi lệnh tương ứng.
+% Nạp một lần bằng \input{tables/mau_bang}; không có dữ liệu thực nghiệm mẫu.
+\newcommand{\AlgorithmComparisonTable}{%
+\begin{ReportTableHere}
+  \caption{So sánh các phương án thuật toán}\label{tab:so-sanh-thuat-toan}
+  \begin{tabularx}{\linewidth}{@{}P{0.19\linewidth}LLL@{}}
+    \toprule Phương án & Cách chia việc & Đồng bộ / gộp & Bộ nhớ phụ \\
+    \midrule
+    Tuần tự & & & \\
+    Atomic & & & \\
+    Cục bộ & & & \\
+    \bottomrule
+  \end{tabularx}
+\end{ReportTableHere}}
+
+\newcommand{\RuntimeTable}{%
+\begin{ReportTableHere}
+  \caption{Thời gian thực thi theo cấu hình}\label{tab:thoi-gian}
+  % Chốt đơn vị thật trong tiêu đề trước khi điền số đo.
+  \begin{tabularx}{\linewidth}{@{}P{0.07\linewidth}P{0.07\linewidth}LP{0.09\linewidth}LL@{}}
+    \toprule
+    $N$ & $B$ & Phân phối / seed & $p$ thực & Phương án & Median / độ phân tán \\
+    \midrule \EmptyCell & & & & & \\
+    \bottomrule
+  \end{tabularx}
+\end{ReportTableHere}}
+
+\newcommand{\PerformanceTable}{%
+\begin{ReportTableHere}
+  \caption{Hệ số tăng tốc và hiệu suất song song}\label{tab:hieu-nang}
+  % Ghi cấu hình chung N/B/phân phối/seed ở chú thích hoặc thêm cột nếu cần.
+  % Ghi rõ đơn vị thời gian, dùng mốc tuần tự tương ứng và p thực tế.
+  \begin{tabularx}{\linewidth}{@{}LP{0.09\linewidth}LLLL@{}}
+    \toprule
+    Phương án & $p$ thực & Thời gian tuần tự & Thời gian song song & Speedup & Efficiency \\
+    \midrule \EmptyCell & & & & & \\
+    \bottomrule
+  \end{tabularx}
+\end{ReportTableHere}}
