@@ -48,14 +48,14 @@ Mọi thông tin sinh viên được khai báo một lần trong metadata. Bản
 
 ## Cấu trúc nội dung
 
-1. **Giới thiệu đề tài:** đặt vấn đề; phát biểu; mục tiêu; phạm vi.
-2. **Cơ sở lý thuyết:** Histogram; song song và OpenMP; tiêu chí hiệu năng.
-3. **Phân tích và thiết kế:** tuần tự; PCAM; Atomic; cục bộ và gộp; đồng bộ/tranh chấp/cân bằng tải; độ phức tạp và so sánh.
-4. **Cài đặt và kiểm thử:** công cụ/tổ chức mã; các phiên bản; phương pháp và kết quả kiểm thử.
-5. **Thực nghiệm và đánh giá:** môi trường; dữ liệu/kịch bản; phép đo/xử lý; thời gian; speedup/efficiency; nhận xét và giới hạn.
-6. **Kết luận:** kết quả; hạn chế; hướng phát triển.
+1. **Giới thiệu đề tài** trình bày bối cảnh, phát biểu bài toán, mục tiêu và phạm vi.
+2. **Cơ sở lý thuyết** giới thiệu histogram, bộ nhớ dùng chung, OpenMP và các chỉ số hiệu năng.
+3. **Phân tích và thiết kế thuật toán** trình bày bản tuần tự làm mốc, thiết kế PCAM, hai phương án song song và chi phí của từng phương án.
+4. **Cài đặt và kiểm thử** trình bày tổ chức mã, cách hiện thực các phương án, tiêu chí, ca kiểm thử và kết quả kiểm thử tính đúng.
+5. **Thực nghiệm và đánh giá hiệu năng** ghi môi trường, ma trận và phương pháp đo, sau đó trình bày kết quả cùng nhận xét và giới hạn phép đo.
+6. **Kết luận** tóm tắt kết quả theo mục tiêu rồi nêu hạn chế và hướng phát triển.
 
-Sau sáu chương là phân công, tài liệu tham khảo khi có nguồn và phụ lục tái lập. Cấu trúc tách thiết kế, cài đặt/kiểm chứng và đo hiệu năng; gộp các mục gần nhau để tránh trùng lặp. Thông số máy đo chỉ đặt ở Chương 5. Speedup/efficiency được định nghĩa ở Chương 2 và phân tích bằng số đo tại Chương 5. Bài tích vô hướng nằm trong phụ lục tùy chọn, tắt cho đến khi xác minh phạm vi yêu cầu.
+Sau sáu chương là phân công, tài liệu tham khảo khi có nguồn và phụ lục tái lập. Định nghĩa hệ số tăng tốc và hiệu suất ở Chương 2, áp dụng vào số đo ở Chương 5. Bài tích vô hướng có khung phụ lục riêng để bật nếu thuộc phạm vi báo cáo.
 
 ## Thêm thành phần
 
@@ -79,9 +79,8 @@ Sau sáu chương là phân công, tài liệu tham khảo khi có nguồn và p
 | `ReportGlossary` | Danh mục ký hiệu; điền `frontmatter/symbols.tex` trước |
 | `ReportReferences` | Dùng BibTeX và in tài liệu đã trích dẫn |
 | `ReportSupplement` | Phụ lục bài tích vô hướng nếu được xác nhận cần có |
-| `ChapterOnNewPage` | Mỗi chương bắt đầu trang mới khi báo cáo đã có nội dung |
 
-Trong template rỗng, chương nối trang để tránh tạo nhiều trang gần trắng. Đánh số trang La Mã ở phần đầu, Ả Rập từ Chương 1; bìa không có số trang. Không ấn định số trang cuối cùng.
+Mỗi `\ReportChapter` bắt đầu ở trang mới sau khi LaTeX đã đặt hình và bảng đang chờ của chương trước. Phần đầu đánh số La Mã, thân báo cáo đánh số Ả Rập từ Chương 1. Bìa để trống số trang.
 
 ## Căn cứ và thông tin cần bổ sung
 
@@ -92,4 +91,4 @@ Trong template rỗng, chương nối trang để tránh tạo nhiều trang g�
 - Kế thừa bìa, lề nội dung 2,54 cm, Times New Roman 12 pt, giãn dòng 1,5, thụt đầu dòng 1,27 cm, tiêu đề 16/14/12 pt, số trang phía trên bên phải, mục lục có chấm dẫn và chú thích số đậm/tên nghiêng từ OOP. Bìa giữ lề trái/phải/trên/dưới 20/15/15/15 mm và dùng logo đã sao chép. PDF OOP cuối là bìa riêng ghép với nội dung; template này biên dịch chung từ `main.tex`.
 - Điều chỉnh cho TTSS: thêm toán, PCAM, mã giả ngắt trang, bảng kiểm thử/môi trường/hiệu năng; chuyển quản lý nguồn sang `.bib`; không mang sang nội dung, cấu trúc nghiệp vụ hoặc thông tin nhóm của OOP.
 
-Kết quả kiểm tra bàn giao được ghi ngắn tại `build/qa/ket_qua_kiem_tra.md`; ảnh render và log phục vụ kiểm tra nằm trong `build/`, không phải nội dung báo cáo.
+Sau khi biên dịch, xem `build/main.log` để kiểm tra cảnh báo và mở PDF ở gốc thư mục để rà mục lục.

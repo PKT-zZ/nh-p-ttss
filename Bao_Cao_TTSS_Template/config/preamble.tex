@@ -119,9 +119,8 @@
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\EmptyCell}{\rule{0pt}{2.5ex}}
-\newcommand{\ReportChapter}[1]{%
-  \ifChapterOnNewPage\clearpage\else\par\Needspace{6\baselineskip}\fi
-  \section{#1}}
+% Xuất hết hình và bảng đang chờ của chương trước rồi mới mở chương tiếp theo.
+\newcommand{\ReportChapter}[1]{\clearpage\section{#1}}
 \newcommand{\ReportSection}[1]{%
   \par\Needspace{6\baselineskip}\section*{#1}%
   \phantomsection\addcontentsline{toc}{section}{#1}}

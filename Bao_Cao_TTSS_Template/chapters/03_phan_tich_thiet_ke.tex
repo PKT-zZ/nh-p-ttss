@@ -1,15 +1,14 @@
 \ReportChapter{Phân tích và thiết kế thuật toán}\label{chap:thiet-ke}
-\subsection{Phân tích bài toán và thuật toán tuần tự}
-% Trình bày ý tưởng, mã giả, bất biến và chi phí của bản tham chiếu.
+\subsection{Thuật toán tuần tự làm mốc}
+% Trình bày cách duyệt dữ liệu, mã giả và bất biến của bản tham chiếu.
 \subsection{Thiết kế song song theo PCAM}\label{sec:pcam}
 % Lần lượt trình bày Partitioning, Communication, Agglomeration, Mapping.
-% Phân biệt gom việc với bước gộp histogram; không tạo bốn tiểu mục chỉ để điền tên.
-\subsection{Phương án cập nhật bằng Atomic}\label{sec:atomic}
-% Trình bày cách chia chỉ số, histogram chung và bảo vệ phép cập nhật.
-\subsection{Phương án histogram cục bộ và gộp kết quả}\label{sec:local}
-% Trình bày bộ đếm riêng theo luồng, bước gộp và bộ nhớ phụ sau khi nhóm chốt mã.
-\subsection{Đồng bộ, tranh chấp dữ liệu và cân bằng tải}
-% Giải thích shared/private, race, tranh chấp bin và lịch phân chia công việc.
-\subsection{Độ phức tạp và so sánh các phương án}
-% Phân tích chi phí tính toán, đồng bộ, gộp và bộ nhớ; không suy diễn số đo.
+% Giải thích cách chia lượt lặp và cân bằng tải. Phân biệt gom tác vụ với gộp histogram.
+\subsection{Histogram dùng cập nhật atomic}\label{sec:atomic}
+% Mô tả histogram chung, nguy cơ mất cập nhật và cách atomic bảo vệ bộ đếm.
+\subsection{Histogram cục bộ theo luồng và bước gộp}\label{sec:local}
+% Mô tả bộ đếm riêng, thời điểm đồng bộ và cách gộp từng bin vào kết quả chung.
+\subsection{So sánh chi phí tính toán, bộ nhớ và đồng bộ}
+% So sánh độ phức tạp, bộ nhớ phụ, chi phí gộp và tranh chấp ở các bin được cập nhật nhiều.
+% Để số đo và diễn giải tác động thực tế ở Chương 5.
 % Có thể dùng bảng ở tables/mau_bang.tex, xem examples/thanh_phan.tex.

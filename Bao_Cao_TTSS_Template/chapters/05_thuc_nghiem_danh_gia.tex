@@ -1,18 +1,17 @@
 \ReportChapter{Thực nghiệm và đánh giá hiệu năng}\label{chap:thuc-nghiem}
-\subsection{Cấu hình phần cứng và môi trường thực nghiệm}
-% Điền máy đo thật, không lấy cấu hình máy đang biên dịch PDF.
+\subsection{Môi trường thực nghiệm}
+% Ghi phần cứng, phần mềm và cấu hình thực tế của máy dùng để đo.
 \input{tables/moi_truong}
-\subsection{Dữ liệu và kịch bản thực nghiệm}
-% Chốt N, B, phân phối uniform/skewed, seed, thuật toán và số luồng sau pilot.
-% Dùng context kế hoạch nhóm làm định hướng; chưa điền ma trận như đã thực hiện.
-\subsection{Phương pháp đo và xử lý kết quả}\label{sec:phuong-phap-do}
-% Ghi phạm vi đồng hồ, loại trừ sinh dữ liệu, tính cả khởi tạo/gộp,
-% warm-up, số lần lặp, median, độ phân tán, điều kiện đo và CSV gốc.
-\subsection{Kết quả và so sánh thời gian thực thi}
-% Chỉ đưa bảng/biểu đồ từ số đo thật; xem bảng trống mẫu ngoài PDF chính.
-\subsection{Hệ số tăng tốc và hiệu suất song song}
-% Dùng định nghĩa ở Mục 2.3, mốc tuần tự cùng N/B/phân phối và cùng phạm vi đo.
-% Có thể tách speedup và efficiency thành tiểu mục khi có đủ dữ liệu.
-\subsection{Phân tích kết quả và giới hạn thực nghiệm}
-% Phân tích ảnh hưởng N, B, phân phối, p, tranh chấp và bộ nhớ phụ theo số đo.
-% Không kết luận trước atomic hay local nhanh hơn; nêu giới hạn của phép đo.
+\subsection{Dữ liệu và ma trận thực nghiệm}
+% Ghi N, B, phân phối đều/lệch, seed, phương án và các mức số luồng đã chọn.
+% Các phương án trong cùng một phép so sánh dùng cùng dữ liệu đầu vào.
+\subsection{Phương pháp đo và tổng hợp số liệu}\label{sec:phuong-phap-do}
+% Nêu phạm vi đo từ khởi tạo đến kết quả cuối, kể cả bước gộp nếu có.
+% Sinh dữ liệu trước khi đo. Ghi warm-up, số lần lặp, median và độ phân tán.
+% Ghi số luồng yêu cầu/thực tế và đường dẫn dữ liệu thô để tái lập.
+\subsection{Thời gian thực thi, hệ số tăng tốc và hiệu suất}
+% Dùng bảng/biểu đồ từ số đo thật. Tính theo Mục 2.3 với mốc tuần tự tương ứng
+% cùng N, B, phân phối, dữ liệu đầu vào và phạm vi đo.
+\subsection{Phân tích kết quả và giới hạn phép đo}
+% Giải thích xu hướng theo N, B, phân phối và số luồng dựa trên số đo.
+% Liên hệ tranh chấp bin, chi phí gộp và bộ nhớ phụ ở Chương 3. Nêu giới hạn phép đo.
