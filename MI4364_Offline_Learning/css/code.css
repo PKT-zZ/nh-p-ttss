@@ -1,0 +1,38 @@
+.code-explorer { display: grid; gap: .9rem; }
+.code-explorer > .page-intro { margin-bottom: .25rem; }
+.explorer-selects, .explorer-contract, .explorer-source, .explorer-notes, .explorer-defense { padding: clamp(.85rem, 2vw, 1.35rem); }
+.explorer-selects, .explorer-layout { display: grid; gap: .9rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.explorer-selects label { display: grid; gap: .3rem; font-weight: 650; }
+.explorer-selects select { min-width: 0; width: 100%; }
+.explorer-contract-top, .explorer-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem .8rem; }
+.explorer-contract-top p { margin-bottom: .35rem; }
+.explorer-contract-top code { overflow-wrap: anywhere; }
+.explorer-contract h2 { overflow-wrap: anywhere; }
+.explorer-contract > p { margin-top: .55rem; }
+.explorer-contract dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: .85rem 0; }
+.explorer-contract dl div { padding: .5rem .7rem; border-radius: .55rem; background: var(--surface-alt); }
+.explorer-contract dt { font-weight: 700; }
+.explorer-contract dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+.explorer-hash { overflow-wrap: anywhere; }
+.explorer-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+.explorer-source .explorer-bar { margin-bottom: .7rem; }
+.explorer-source pre { position: relative; overflow: auto; max-height: 33rem; width: 100%; padding-inline: 0; scroll-margin-top: calc(var(--header) + 1rem); }
+.explorer-source code { display: block; min-width: 100%; width: max-content; white-space: normal; color: #e7edff; }
+.explorer-code-line { display: block; position: relative; min-height: 1.65em; padding: 0 .65rem 0 3.5rem; white-space: pre; }
+.explorer-code-line::before { content: attr(data-line); position: absolute; left: .4rem; width: 2.5rem; text-align: right; padding-right: .55rem; color: #aab3cf; border-right: 1px solid #455171; user-select: none; }
+.explorer-code-line.is-highlighted { background: #352e5c; box-shadow: inset 3px 0 #aa97ff; }
+.explorer-notes h2 { margin-bottom: .65rem; }
+.explorer-notes details + details { margin-top: .5rem; }
+.explorer-notes summary small { display: block; padding-left: 1rem; color: var(--muted); font-size: .86rem; font-weight: 500; }
+.explorer-jump { margin-top: .6rem; }
+.explorer-defense ul { margin: .5rem 0 .8rem; padding-left: 1.25rem; }
+.explorer-status { margin-top: .85rem; }
+
+@media (max-width: 810px) {
+  .explorer-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 550px) {
+  .explorer-selects, .explorer-contract dl { grid-template-columns: minmax(0, 1fr); }
+  .explorer-source pre { max-height: 21rem; }
+}

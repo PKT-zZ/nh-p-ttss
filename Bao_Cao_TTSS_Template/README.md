@@ -44,7 +44,7 @@ Copy-Item build/main.pdf Bao_Cao_TTSS_Template.pdf -Force
 | `references.bib` | Bản ghi các nguồn thực đã sử dụng |
 | `examples/thanh_phan.tex` | Ví dụ cú pháp, tách khỏi PDF chính |
 
-Mọi thông tin sinh viên được khai báo một lần trong metadata. Bảng phân công để trống vì chưa có thông tin cá nhân và phân công cuối cùng được xác nhận. `ReportTitleCover` là cách viết hoa của `ReportTitle`; cập nhật cả hai nếu đổi tên đề tài. Khi thêm chương, dùng `\ReportChapter{Tên chương}`, `\subsection{Tên mục}` cho mục 1.1 và `\subsubsection` cho mục 1.1.1. Không dùng `\chapter` vì lớp tài liệu là `article`, theo cách tổ chức của OOP.
+Mọi thông tin sinh viên được khai báo một lần trong metadata. Nội dung công việc trong bảng phân công để trống cho đến khi nhóm xác nhận. `ReportTitleCover` là cách viết hoa của `ReportTitle`; cập nhật cả hai nếu đổi tên đề tài. Khi thêm chương, dùng `\ReportChapter{Tên chương}`, `\subsection{Tên mục}` cho mục 1.1 và `\subsubsection` cho mục 1.1.1. Không dùng `\chapter` vì lớp tài liệu là `article`, theo cách tổ chức của OOP.
 
 ## Cấu trúc nội dung
 
@@ -86,7 +86,7 @@ Mỗi `\ReportChapter` bắt đầu ở trang mới sau khi LaTeX đã đặt h�
 
 - Học phần MI4364 được đối chiếu đề cương `mi4364_tinh_toan_song_song-v1.2++_.2m.pdf` và slide giới thiệu. Tên đầy đủ đề tài lấy từ `Chủ đề phù hợp nhất.docx`, đối chiếu `BTL_MI4364_Histogram/CONTEXT.md`; phạm vi chính là C++17/OpenMP, tuần tự, Atomic và histogram cục bộ rồi gộp. Các tên nguồn ở đây chỉ ghi căn cứ, không phải phụ thuộc khi build.
 - Giảng viên **TS. Vũ Thành Nam** lấy từ bìa OOP, kết hợp xác nhận của người dùng rằng hai học phần cùng giảng viên. Tên trường/khoa và logo kế thừa bìa đã nộp.
-- Chưa xác minh **mã lớp TTSS, số nhóm TTSS, họ tên/MSSV ba thành viên, tháng/năm nộp và URL kho mã nguồn chung**. Các trường này để placeholder hoặc rỗng; không sao chép lớp/nhóm/sinh viên OOP.
+- Chưa xác minh **mã lớp TTSS, số nhóm TTSS, tháng/năm nộp và URL kho mã nguồn chung**. Các trường này để placeholder hoặc rỗng; không sao chép lớp/nhóm/sinh viên OOP.
 - Chưa tìm thấy đề giao bài, rubric hoặc mẫu trình bày chính thức hiện hành trong tài liệu khảo sát. Kế hoạch cá nhân tham chiếu `Ke_hoach_BTL_MI4364_Histogram_nhom_3.docx` nhưng tệp đó không có tại thư mục TTSS. Không coi tài liệu gợi ý chọn đề tài là rubric chính thức. Khi có đề giao gốc, đối chiếu lại phạm vi bài tích vô hướng và các tiêu chí bắt buộc.
 - Kế thừa bìa, lề nội dung 2,54 cm, Times New Roman 12 pt, giãn dòng 1,5, thụt đầu dòng 1,27 cm, tiêu đề 16/14/12 pt, số trang phía trên bên phải, mục lục có chấm dẫn và chú thích số đậm/tên nghiêng từ OOP. Bìa giữ lề trái/phải/trên/dưới 20/15/15/15 mm và dùng logo đã sao chép. PDF OOP cuối là bìa riêng ghép với nội dung; template này biên dịch chung từ `main.tex`.
 - Điều chỉnh cho TTSS: thêm toán, PCAM, mã giả ngắt trang, bảng kiểm thử/môi trường/hiệu năng; chuyển quản lý nguồn sang `.bib`; không mang sang nội dung, cấu trúc nghiệp vụ hoặc thông tin nhóm của OOP.

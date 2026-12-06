@@ -1,0 +1,985 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MI4364 — Hiểu dự án từ đầu</title><style>
+:root{color-scheme:light;--bg:#f4f6f8;--paper:#fff;--text:#202a34;--muted:#586675;--line:#dce2e8;--accent:#205f92;--soft:#edf4fa;--code:#f1f4f7;--shadow:0 3px 18px #2436480b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 system-ui,"Segoe UI",Arial,sans-serif}body.dark{color-scheme:dark;--bg:#171c22;--paper:#202730;--text:#e4e9ef;--muted:#abb7c4;--line:#394450;--accent:#8fc6fa;--soft:#283748;--code:#171e26;--shadow:none}
+button,input,select{font:inherit}button,a,input,select{outline-offset:3px}button{cursor:pointer;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--text);padding:.42rem .8rem}button:hover{border-color:var(--accent)}button:disabled{opacity:.48;cursor:default}a{color:var(--accent);text-underline-offset:3px}header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 22px;min-height:63px}header strong{font-size:1rem;line-height:1.2}header small{display:block;color:var(--muted);line-height:1.2;margin-top:3px}header .spacer{flex:1}#menu{display:none}.layout{max-width:1500px;display:grid;grid-template-columns:290px minmax(0,1fr);margin:auto;gap:28px;padding:22px}aside{position:sticky;top:85px;align-self:start;max-height:calc(100vh - 104px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;box-shadow:var(--shadow)}aside h2{font-size:1rem;margin:0}.progress{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:9px 0}.progress i{display:block;background:var(--accent);height:100%}#progressText{font-size:.82rem;color:var(--muted)}.nav-stage{margin:17px 0 5px;color:var(--muted);font-size:.79rem;font-weight:700;letter-spacing:.015em}.nav-link{display:flex;align-items:center;gap:5px;padding:8px;border-radius:6px;line-height:1.42;font-size:.88rem;text-decoration:none;color:var(--text)}.nav-link span:first-child{flex:1}.nav-link.active{background:var(--soft);color:var(--accent);font-weight:700}.mark{color:var(--accent)}main{min-width:0}.chapter{max-width:930px;margin:0 auto;padding:clamp(20px,4vw,46px);background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.chapter[hidden]{display:none}h1,h2,h3{line-height:1.38;letter-spacing:-.02em}h1{font-size:clamp(1.65rem,3vw,2.25rem);margin:0 0 16px}h2{font-size:1.45rem;margin-top:1.75em}h3{font-size:1.16rem;margin:1.7em 0 .65em;border-top:1px solid var(--line);padding-top:1.15em;color:var(--accent)}p{margin:.8em 0}p em:first-child{color:var(--muted)}li{margin:.35em 0}pre{overflow:auto;max-width:100%;background:var(--code);padding:16px;border:1px solid var(--line);border-radius:8px;font:13px/1.65 Consolas,"Cascadia Code",monospace;tab-size:4}code{font: .9em Consolas,"Cascadia Code",monospace;background:var(--code);border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}pre code{font:inherit;padding:0;overflow-wrap:normal;background:none}blockquote{margin:1em 0;padding:.65rem 1rem;border-left:4px solid var(--accent);background:var(--soft)}.table-wrap{overflow:auto;margin:1.1em 0}table{width:100%;border-collapse:collapse;font-size:.94rem}td,th{padding:9px 11px;text-align:left;vertical-align:top;border:1px solid var(--line)}th{background:var(--soft)}.answer{margin:12px 0;padding:8px 14px;background:var(--soft);border-radius:8px;border:1px solid var(--line)}summary{cursor:pointer;color:var(--accent);font-weight:650}.chapter-end{border-top:1px solid var(--line);padding-top:16px;margin-top:28px}.done.checked{background:var(--soft);color:var(--accent);font-weight:650}footer{max-width:930px;margin:15px auto;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.88rem;color:var(--muted)}.lab{margin:24px 0;padding:18px;background:var(--soft);border:1px solid var(--line);border-radius:10px}.lab h4{margin:0;font-size:1.08rem}.lab p{font-size:.94rem}.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:12px 0}.controls label{display:flex;align-items:center;gap:5px;font-size:.9rem}.controls input,.controls select{background:var(--paper);color:var(--text);border:1px solid var(--line);border-radius:5px;padding:5px;width:100px}.controls input[type=range]{width:150px}.lab .output{margin-top:12px;padding:10px;background:var(--paper);border-radius:6px}.cells{display:flex;gap:6px;flex-wrap:wrap}.cell{padding:6px 10px;background:var(--paper);border:1px solid var(--line);border-radius:5px;min-width:35px;text-align:center}.cell.active{border:2px solid var(--accent);font-weight:700}.cell.past{background:var(--soft);color:var(--accent)}.bars{display:flex;align-items:flex-end;gap:6px;min-height:145px;margin:10px 0}.bar-col{flex:1;min-width:0;text-align:center;font-size:.8rem}.bar-track{height:100px;display:flex;align-items:flex-end;justify-content:center}.bar-fill{width:75%;min-height:0;background:var(--accent);opacity:.8;border-radius:4px 4px 0 0}.label{color:var(--muted)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.thread{padding:10px;border:1px solid var(--line);border-radius:7px;background:var(--paper)}.overview{columns:2;column-gap:24px}.overview li{break-inside:avoid}.small{font-size:.82rem;color:var(--muted)}#notice{font-size:.8rem;color:var(--muted)}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{display:none;position:static;max-height:none;margin-bottom:12px}aside.open{display:block}#menu{display:block}header{padding:10px;gap:8px}header small{display:none}.chapter{padding:20px}header strong{font-size:.88rem}button{padding:.35rem .55rem}.overview{columns:1}}@media(max-width:480px){body{font-size:15px}.chapter{padding:15px}.two{grid-template-columns:1fr}.lab{padding:12px}header strong{max-width:110px}.controls input{max-width:85px}.bar-col{font-size:.7rem}footer{padding:0 4px}.nav-link{font-size:.95rem}}@media print{header,aside,footer,.chapter-end,.lab .controls{display:none!important}.layout{display:block;padding:0}.chapter,.chapter[hidden]{display:block!important;max-width:none;border:0;box-shadow:none;padding:0;page-break-before:always}.chapter:first-child{page-break-before:auto}body{background:white;color:black;font-size:11pt}.table-wrap,pre{overflow:visible}pre{white-space:pre-wrap;overflow-wrap:anywhere}.lab{break-inside:avoid}.answer{display:block}h3{break-after:avoid}}
+</style></head><body><header><button id="menu" aria-expanded="false" aria-controls="sidebar">Mục lục</button><div><strong>MI4364 · Học hiểu dự án</strong><small>Histogram · TV1 · 12 bài</small></div><div class="spacer"></div><button id="theme">Giao diện tối</button><button id="print">In toàn bộ</button></header><div class="layout"><aside id="sidebar"><h2>Lộ trình học</h2><div class="progress" aria-hidden="true"><i id="progressBar"></i></div><div id="progressText"></div><nav aria-label="Mục lục"><a class="nav-link" data-page="0" href="#bai-0"><span>Giới thiệu</span><span class="mark" aria-hidden="true"></span></a><div class="nav-stage">I · Nền tảng</div><a class="nav-link" data-page="1" href="#bai-1"><span>Bài 1. Tổng quan dự án và Histogram</span><span class="mark" aria-hidden="true"></span></a><a class="nav-link" data-page="2" href="#bai-2"><span>Bài 2. Tính tuần tự, tính song song và luồng</span><span class="mark" aria-hidden="true"></span></a><a class="nav-link" data-page="3" href="#bai-3"><span>Bài 3. Race Condition và Atomic</span><span class="mark" aria-hidden="true"></span></a><a class="nav-link" data-page="4" href="#bai-4"><span>Bài 4. Histogram cục bộ rồi gộp (Local + Merge)</span><span class="mark" aria-hidden="true"></span></a><div class="nav-stage">II · Mã nguồn TV1</div><a class="nav-link" data-page="5" href="#bai-5"><span>Bài 5. Cấu trúc mã nguồn, giao diện hàm và Serial</span><span class="mark" aria-hidden="true"></span></a><a class="nav-link" data-page="6" href="#bai-6"><span>Bài 6. OpenMP và mã nguồn Atomic</span><span class="mark" aria-hidden="true"></span></a><a class="nav-link" data-page="7" href="#bai-7"><span>Bài 7. Bộ sinh dữ liệu Uniform và Skewed</span><span class="mark" aria-hidden="true"></span></a><a class="nav-link" data-page="8" href="#bai-8"><span>Bài 8. Kiểm thử, biên dịch và chạy chương trình</span><span class="mark" aria-hidden="true"></span></a><div class="nav-stage">III · Thiết kế và bài chung</div><a class="nav-link" data-page="9" href="#bai-9"><span>Bài 9. PCAM: từ bài toán đến thiết kế song song</span><span class="mark" aria-hidden="true"></span></a><a class="nav-link" data-page="10" href="#bai-10"><span>Bài 10. Tích vô hướng hai vector và Reduction</span><span class="mark" aria-hidden="true"></span></a><div class="nav-stage">IV · Thực nghiệm và bảo vệ</div><a class="nav-link" data-page="11" href="#bai-11"><span>Bài 11. Benchmark, Speedup, Efficiency và thí nghiệm A</span><span class="mark" aria-hidden="true"></span></a><a class="nav-link" data-page="12" href="#bai-12"><span>Bài 12. Tích hợp, hoàn thành dự án và chuẩn bị bảo vệ</span><span class="mark" aria-hidden="true"></span></a><div class="nav-stage">Đối chiếu</div><a class="nav-link" data-page="13" href="#bai-13"><span>Nguồn đối chiếu và ghi chú sử dụng</span><span class="mark" aria-hidden="true"></span></a></nav><p id="notice"></p></aside><main><article class="chapter" id="bai-0" data-index="0"><h1>MI4364 — Hiểu dự án tính toán song song từ đầu</h1>
+<p>Tài liệu tự học dành cho thành viên 1 (TV1), bài tập lớn Histogram. Mục tiêu là hiểu vấn đề, tự giải thích được thiết kế và đọc được mã nguồn, không học thuộc các thuật ngữ. Đọc lần lượt, làm ví dụ bằng tay trước khi xem lời giải. Các bài 1–4 không đòi hỏi biết OpenMP.</p>
+<p><strong>Căn cứ và giới hạn.</strong> Đối chiếu <code>BTL_MI4364_Histogram(1).zip</code> với <code>MI4364_Offline_Learning(2).zip</code>: sáu tệp nguồn/CMake trong snapshot của website có SHA-256 khớp với bản dự án. Bản dự án có Serial, Atomic, generator và test; tài liệu ghi nhận CTest đạt 1/1. Chưa có mã triển khai Local + Merge, Dot Product hoặc runner và CSV thật trong phần nguồn đã khảo sát. Bài tích vô hướng là bài chung bắt buộc theo kết quả đối chiếu đề gốc đã được người học cung cấp; đề gốc không đính kèm trong lượt này. Mọi đoạn ghi “minh họa” là ví dụ giảng dạy, không phải mã đã tích hợp; mọi thời gian giả định không phải kết quả của nhóm. Không sửa mã dự án.</p>
+<h2>Lộ trình 12 bài</h2><p>Đọc theo thứ tự hoặc chọn bài ở mục lục. Các mô phỏng là minh họa, không chạy chương trình C++ của nhóm. Nút đánh dấu đã học giúp theo dõi tiến độ trên trình duyệt này.</p><ol class="overview"><li><a href="#bai-1">Bài 1. Tổng quan dự án và Histogram</a></li><li><a href="#bai-2">Bài 2. Tính tuần tự, tính song song và luồng</a></li><li><a href="#bai-3">Bài 3. Race Condition và Atomic</a></li><li><a href="#bai-4">Bài 4. Histogram cục bộ rồi gộp (Local + Merge)</a></li><li><a href="#bai-5">Bài 5. Cấu trúc mã nguồn, giao diện hàm và Serial</a></li><li><a href="#bai-6">Bài 6. OpenMP và mã nguồn Atomic</a></li><li><a href="#bai-7">Bài 7. Bộ sinh dữ liệu Uniform và Skewed</a></li><li><a href="#bai-8">Bài 8. Kiểm thử, biên dịch và chạy chương trình</a></li><li><a href="#bai-9">Bài 9. PCAM: từ bài toán đến thiết kế song song</a></li><li><a href="#bai-10">Bài 10. Tích vô hướng hai vector và Reduction</a></li><li><a href="#bai-11">Bài 11. Benchmark, Speedup, Efficiency và thí nghiệm A</a></li><li><a href="#bai-12">Bài 12. Tích hợp, hoàn thành dự án và chuẩn bị bảo vệ</a></li></ol></article><article class="chapter" id="bai-1" data-index="1"><h1>Bài 1. Tổng quan dự án và Histogram</h1><p><em>Giai đoạn 1 · Bắt đầu từ bài toán, chưa cần C++.</em></p>
+<h3 id="bai-1-muc-1">1.1. Vì sao lại làm bài tập lớn này?</h3>
+<p>Giả sử bạn được giao đếm xem trong một danh sách 100 triệu số có bao nhiêu số thuộc từng khoảng. Bài toán không khó về mặt công thức, nhưng lượng công việc rất lớn. Nếu một người làm hết, phải xét cả 100 triệu số. Nếu có bốn người làm cùng lúc, ta có thể chia cho mỗi người khoảng 25 triệu số. Vấn đề là làm sao để chia việc đúng, cộng kết quả không bị mất và biết liệu bốn người có thật sự hoàn thành sớm hơn một người hay không.</p>
+<p>Đó là tinh thần môn Tính toán song song. Nhóm không xây dựng một phần mềm nhiều chức năng như bài OOP. Nhóm cần cài đặt nhiều cách giải cho cùng một bài toán, kiểm tra chúng có đúng không, rồi đo xem cách nào phù hợp hơn trong từng điều kiện. Histogram là chủ đề riêng; tích vô hướng hai vector là bài chung bắt buộc, không phải một bước của Histogram.</p>
+<p>TV1 (bạn) phụ trách giao diện hàm, Histogram tuần tự, Histogram song song bằng Atomic, bộ sinh dữ liệu và kiểm thử; sau đó phối hợp chạy thí nghiệm A. TV2 làm Histogram cục bộ rồi gộp (Local + Merge), nhóm thí nghiệm B. TV3 làm tích vô hướng và công cụ đo chung, nhóm C. Ba cách Histogram phải trả cùng kết quả cho cùng dữ liệu và số bin; chúng không phải ba bước nối tiếp.</p>
+<h3 id="bai-1-muc-2">1.2. Histogram là gì?</h3>
+<p>Hãy bắt đầu với một việc quen thuộc. Một giảng viên chấm 10 bài kiểm tra, thu được điểm <code>3, 7, 9, 5, 8, 4, 6, 9, 2, 7</code>. Nhìn danh sách, ta biết điểm từng sinh viên. Nhưng nếu muốn biết cả lớp có nhiều người đạt điểm thấp hay cao, ta chia miền điểm nguyên 0–9 thành các khoảng rồi đếm.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Khoảng điểm</th>
+<th>Những điểm nằm trong khoảng</th>
+<th style="text-align:right">Số sinh viên</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–1</td>
+<td>Không có</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2–3</td>
+<td>3, 2</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>5, 4</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>6–7</td>
+<td>7, 6, 7</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>8–9</td>
+<td>9, 8, 9</td>
+<td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mỗi khoảng gọi là một <strong>bin</strong>. Hãy hình dung mỗi bin là một chiếc hộp có bộ đếm riêng. Gặp một số, xác định nó thuộc hộp nào và tăng bộ đếm của hộp đó. Kết quả là <code>[0, 2, 2, 3, 3]</code>. Vẽ biểu đồ cột giúp nhìn ra xu hướng, nhưng chương trình chỉ cần trả mảng số đếm, không cần vẽ.</p>
+<p>Trong xử lý ảnh thang xám 8 bit, mỗi pixel có giá trị 0 (đen) đến 255 (trắng). Đếm số pixel ở các mức sáng giúp phân tích ảnh tối hay sáng. Dự án không xử lý ảnh thật; nó sử dụng mảng byte để nghiên cứu thuật toán.</p>
+<h3 id="bai-1-muc-3">1.3. Đầu vào, đầu ra và hai ký hiệu N, B</h3>
+<p>Một byte có 8 bit, mỗi bit nhận 0 hoặc 1, nên có 2⁸ = 256 tổ hợp. Số nguyên không dấu 8 bit nhận các giá trị 0 đến 255. Trong C++ dự án dùng <code>std::uint8_t</code> cho mỗi phần tử.</p>
+<p>Dùng ví dụ xuyên suốt: <code>data = [0, 20, 70, 200, 5, 90, 140, 255]</code>. N = 8 là số phần tử cần đếm. B = 4 là số bin muốn dùng để thống kê. Hai đại lượng hoàn toàn độc lập: một mảng một triệu phần tử vẫn có thể dùng bốn bin. Chọn B lớn hơn cho kết quả phân loại chi tiết hơn.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bin</th>
+<th>Miền giá trị khi B = 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0–63</td>
+</tr>
+<tr>
+<td>1</td>
+<td>64–127</td>
+</tr>
+<tr>
+<td>2</td>
+<td>128–191</td>
+</tr>
+<tr>
+<td>3</td>
+<td>192–255</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mã thật cho B từ 1 đến 256; kế hoạch khảo sát B = 16, 64, 256. Chọn B = 4 chỉ để dễ tính tay. Nếu B = 1, mọi phần tử thuộc bin 0; nếu B = 256, giá trị x thuộc bin x.</p>
+<h3 id="bai-1-muc-4">1.4. Máy tính xác định bin bằng cách nào?</h3>
+<p>Với bốn khoảng rộng 64, lấy x chia 64 rồi bỏ phần lẻ. Chẳng hạn 140 / 64 = 2,1875 nên thuộc bin 2. Tổng quát, độ rộng lý thuyết của khoảng là 256/B; lấy x chia độ rộng đó tương đương công thức:</p>
+<p><strong>bin = floor(x × B / 256)</strong>, trong đó floor là lấy phần nguyên xuống.</p>
+<p>Trong C++ với số nguyên không âm, phép chia nguyên đã bỏ phần lẻ; viết giản lược <code>bin = (value * bins) / 256;</code>. Nhân trước rồi chia: nếu tính <code>value / 256</code> trước bằng số nguyên, tất cả x từ 0 đến 255 đều cho 0. Tại sao chia 256 chứ không phải 255? Có 256 giá trị; nếu chia 255 thì x = 255 cho chỉ số B, vượt ngoài mảng. Vì 0 ≤ x &lt; 256, nên 0 ≤ xB/256 &lt; B, suy ra bin luôn nằm từ 0 đến B−1.</p>
+<p>Khi B không chia hết 256, các khoảng chứa số lượng giá trị nguyên có thể khác nhau một chút; công thức vẫn đúng. Không dùng phép chia nguyên <code>256/B</code> làm độ rộng thay thế cho mọi B.</p>
+<h3 id="bai-1-muc-5">1.5. Tính Histogram từng bước</h3>
+<p>Khởi tạo bốn bộ đếm <code>counts = [0,0,0,0]</code>. Duyệt từng số; chỉ tăng ô tương ứng, không cộng chính giá trị x vào ô đó.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:right">Giá trị x</th>
+<th style="text-align:right">Bin</th>
+<th>counts sau cập nhật</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">Chưa xét</td>
+<td style="text-align:right">—</td>
+<td>[0,0,0,0]</td>
+</tr>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td>[1,0,0,0]</td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td style="text-align:right">0</td>
+<td>[2,0,0,0]</td>
+</tr>
+<tr>
+<td style="text-align:right">70</td>
+<td style="text-align:right">1</td>
+<td>[2,1,0,0]</td>
+</tr>
+<tr>
+<td style="text-align:right">200</td>
+<td style="text-align:right">3</td>
+<td>[2,1,0,1]</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">0</td>
+<td>[3,1,0,1]</td>
+</tr>
+<tr>
+<td style="text-align:right">90</td>
+<td style="text-align:right">1</td>
+<td>[3,2,0,1]</td>
+</tr>
+<tr>
+<td style="text-align:right">140</td>
+<td style="text-align:right">2</td>
+<td>[3,2,1,1]</td>
+</tr>
+<tr>
+<td style="text-align:right">255</td>
+<td style="text-align:right">3</td>
+<td>[3,2,1,2]</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kết quả <code>[3,2,1,2]</code> nghĩa là có ba giá trị nằm trong bin 0, hai ở bin 1, một ở bin 2, hai ở bin 3. Tổng 3+2+1+2=8=N vì mỗi phần tử phải được đếm đúng một lần. Nhưng tổng đúng chưa đủ: <code>[2,3,1,2]</code> cũng có tổng 8 mà vẫn sai hai ô. Test cần so từng bin.</p>
+<div class="lab" data-lab="histogram"></div>
+<h3 id="bai-1-muc-6">Chốt bài và tự kiểm tra</h3>
+<p>Bạn cần phân biệt rõ số phần tử N, số bin B, giá trị x, chỉ số bin và số đếm <code>counts[bin]</code>. Bản Serial thực hiện đúng các bước vừa tính tay. Hai bản song song chỉ thay đổi cách tổ chức công việc, không thay đổi bài toán hay đáp án.</p>
+<p><strong>Thử làm:</strong> Với <code>[0,63,64,127,128,190,255,15,20,100]</code>, B=4, hãy tính Histogram. Nếu B=256 thì 63 và 64 nằm ở bin nào?</p>
+<details class="answer"><summary>Xem lời giải</summary><p><strong>Lời giải:</strong> N=10; bin 0 có 0,63,15,20; bin 1 có 64,127,100; bin 2 có 128,190; bin 3 có 255. Kết quả <code>[4,3,2,1]</code>. Khi B=256, hai số thuộc bin 63 và 64.</p></details>
+<div class="chapter-end"><button class="done" data-done="1">Đánh dấu đã học</button></div></article><article class="chapter" id="bai-2" data-index="2"><h1>Bài 2. Tính tuần tự, tính song song và luồng</h1><p><em>Giai đoạn 1 · Hiểu cách chia công việc trước khi học Atomic.</em></p>
+<h3 id="bai-2-muc-1">2.1. Một CPU có thể làm nhiều việc như thế nào?</h3>
+<p>CPU là bộ xử lý thực hiện các lệnh của chương trình. Một CPU hiện đại có nhiều nhân (core), tức nhiều đơn vị xử lý vật lý. Hãy hình dung một nhà bếp có nhiều đầu bếp; mỗi đầu bếp có thể thực hiện một nhóm công việc. Luồng thực thi (thread) là một dòng công việc của chương trình, gồm những lệnh được thực hiện theo tiến trình riêng. Luồng phần mềm không phải một nhân CPU: hệ điều hành phân lịch các luồng trên tài nguyên phần cứng.</p>
+<p>Chương trình có thể tạo nhiều luồng hơn số nhân, nhưng không có nghĩa tất cả cùng chạy vật lý một lúc. Một số nhân hỗ trợ nhiều luồng phần cứng; các luồng đó còn chia sẻ tài nguyên. Vì vậy số luồng yêu cầu không tự động bằng số nhân hay số luồng thực tế. Trong bài này cứ giả sử có hai luồng chạy trên hai tài nguyên xử lý đủ khả năng làm việc đồng thời.</p>
+<h3 id="bai-2-muc-2">2.2. Từ một người đếm sang hai người đếm</h3>
+<p>Bản tuần tự (Serial) tạo một mảng counts rồi dùng một luồng xét hết tám số ở bài 1. Nếu mỗi phần tử tốn một đơn vị thời gian (giả định), mất tám đơn vị để quét mảng. Bây giờ chia theo chỉ số, không chia theo giá trị.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Luồng</th>
+<th>Chỉ số được giao</th>
+<th>Dữ liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0,1,2,3</td>
+<td>0,20,70,200</td>
+</tr>
+<tr>
+<td>1</td>
+<td>4,5,6,7</td>
+<td>5,90,140,255</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hai luồng có thể cùng xử lý phần việc của mình. Trong mô hình lý tưởng, mỗi bên xử lý bốn phần tử nên hoàn thành sau bốn đơn vị, thay vì tám. Điều quan trọng không phải luồng 0 chạy xong mới đến luồng 1; chúng có thể tiến triển đồng thời.</p>
+<p>Nếu N=5 và dùng hai luồng, một cách chia gần đều là ba phần tử cho luồng 0, hai cho luồng 1. Nếu N=2 và có bốn luồng, hai luồng có thể không có việc. Không được bỏ phần dư; mỗi chỉ số từ 0 đến N−1 phải thuộc đúng một lượt xử lý. Đây là ví dụ phân chia hợp lệ, không phải cam kết OpenMP <code>schedule(static)</code> luôn chọn đúng ranh giới đó khi không chỉ định chunk.</p>
+<div class="lab" data-lab="partition"></div>
+<h3 id="bai-2-muc-3">2.3. Tại sao Histogram có thể chia việc?</h3>
+<p>Tính bin của 20 không đòi hỏi biết bin của 140. Mỗi lần xác định bin chỉ cần một phần tử x và B. Vì thế các lượt đọc dữ liệu và tính chỉ số bin độc lập. Nếu xếp công việc theo vị trí trong mảng, ta dễ giao cho mỗi luồng một đoạn liên tiếp.</p>
+<p>Nhưng xác định bin và cập nhật bộ đếm là hai việc khác nhau. Ví dụ luồng 0 đọc 0 còn luồng 1 đọc 5. Hai vị trí đầu vào khác nhau, nhưng cùng ra bin 0. Nếu sử dụng một mảng kết quả chung, cả hai sẽ muốn sửa cùng <code>counts[0]</code>. Đó là lý do một vòng lặp có thể chia song song về mặt tính toán nhưng vẫn cần xử lý xung đột khi ghi kết quả.</p>
+<h3 id="bai-2-muc-4">2.4. Bộ nhớ dùng chung và biến riêng</h3>
+<p>Trong dự án dùng OpenMP trên CPU, các luồng của cùng chương trình có thể truy cập chung dữ liệu. Hãy tưởng tượng hai người cùng đọc một danh sách đặt trên bàn: nếu không ai sửa danh sách, việc đọc đồng thời không làm sai nội dung. <code>data</code> là mảng chỉ đọc; B cũng không thay đổi trong quá trình tính.</p>
+<p>Mỗi người lại có một tờ nháp riêng ghi số vừa đọc và bin vừa tính. Trong code, chỉ số vòng lặp và biến <code>bin</code> khai báo bên trong vòng lặp là riêng theo luồng/lượt lặp. Luồng này tính bin 0 không làm biến bin của luồng kia biến thành 0.</p>
+<p>Mảng <code>counts</code> của Atomic được tạo trước vùng song song và được các luồng cùng truy cập. Nếu cùng sửa một ô mà không có đồng bộ, kết quả có thể sai. Không phải cứ dùng chung biến là lỗi: nhiều luồng cùng đọc, không có ghi cạnh tranh, thì không cần Atomic cho việc đọc đó.</p>
+<h3 id="bai-2-muc-5">2.5. Chia việc có đồng nghĩa với nhanh hơn không?</h3>
+<p>Hãy tưởng tượng công việc chỉ có tám số. Nếu gọi thêm người, giải thích nhiệm vụ, đưa giấy và tập hợp kết quả mất mười giây trong khi tự đếm chỉ mất hai giây thì chia việc không có lợi. Chương trình cũng vậy: chi phí tổ chức nhóm luồng, đồng bộ, truy cập bộ nhớ và gộp kết quả có thể lấn át lợi ích. Nếu dữ liệu rất lớn, phần chi phí cố định có thể trở nên tương đối nhỏ, nhưng băng thông bộ nhớ hoặc tranh chấp vẫn có thể giới hạn tốc độ. Không kết luận trước khi đo.</p>
+<h3 id="bai-2-muc-6">Chốt bài và tự kiểm tra</h3>
+<p>Serial dùng một luồng thực hiện các lượt lặp. Parallel phân phối lượt lặp cho nhiều luồng. Histogram dễ chia ở bước đọc/tính bin, khó ở bước ghi vào bộ đếm chung. Chia theo chỉ số đầu vào không đồng nghĩa chia theo bin đầu ra.</p>
+<p><strong>Thử giải thích:</strong> N=7, có ba luồng, có thể chia công việc ra sao? Nếu cả ba chỉ đọc chung mảng <code>data</code>, có cần Atomic ở bước đọc không? Nếu hai luồng xử lý hai chỉ số khác nhau, chúng có chắc cập nhật hai bin khác nhau không?</p>
+<details class="answer"><summary>Xem lời giải</summary><p><strong>Lời giải:</strong> Ví dụ chia 3,2,2 phần tử, không bỏ sót. Không cần Atomic cho việc chỉ đọc dữ liệu không bị sửa. Hai chỉ số đầu vào khác nhau hoàn toàn có thể chứa cùng giá trị hoặc thuộc cùng bin.</p></details>
+<div class="chapter-end"><button class="done" data-done="2">Đánh dấu đã học</button></div></article><article class="chapter" id="bai-3" data-index="3"><h1>Bài 3. Race Condition và Atomic</h1><p><em>Giai đoạn 1 · Trọng tâm phần việc TV1.</em></p>
+<h3 id="bai-3-muc-1">3.1. Một lỗi rất nhỏ nhưng có thể làm sai cả kết quả</h3>
+<p>Giả sử chỉ có hai phần tử <code>[20,30]</code>, B=4. Cả hai thuộc bin 0. Luồng 0 xử lý 20, luồng 1 xử lý 30. Mảng counts ban đầu <code>[0,0,0,0]</code>. Mỗi luồng phải tăng counts[0] một lần. Đáp án chắc chắn là <code>[2,0,0,0]</code>.</p>
+<p>Nếu cả hai viết <code>counts[0] += 1</code>, nhìn trên màn hình giống một phép đơn giản. Nhưng về mặt khái niệm, tăng bộ đếm cần lấy giá trị hiện tại, cộng 1, rồi ghi lại. Hai luồng có thể xen kẽ các bước như sau.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Luồng 0</th>
+<th>Luồng 1</th>
+<th style="text-align:right">Giá trị chung counts[0]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Chưa làm</td>
+<td>Chưa làm</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Đọc được 0</td>
+<td>—</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>—</td>
+<td>Đọc được 0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tính ra 1</td>
+<td>—</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>—</td>
+<td>Tính ra 1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Ghi 1</td>
+<td>—</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>—</td>
+<td>Ghi 1</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hai lần tăng nhưng cuối cùng chỉ thấy một lần. Luồng 1 đã tính dựa trên giá trị cũ và ghi đè kết quả của luồng 0. Đây gọi là mất lần cập nhật (Lost Update). Race Condition là tình huống tính đúng phụ thuộc vào thứ tự/thời điểm các công việc cạnh tranh. Trong C++/OpenMP, truy cập xung đột cùng vị trí nhớ, có ghi và không được đồng bộ như ví dụ tạo ra data race, dẫn đến hành vi không xác định. Bảng trên chỉ là mô hình giúp hình dung một lỗi có thể xảy ra, không phải dự đoán chính xác các lệnh máy hoặc đảm bảo kết quả thật sẽ là 1.</p>
+<h3 id="bai-3-muc-2">3.2. Tại sao đợi tất cả luồng xong vẫn không sửa được lỗi?</h3>
+<p>Nếu cả hai người đã ghi 1 vào sổ, đợi hai người đặt bút xuống không thể biến 1 thành 2. Đồng bộ cuối vòng lặp chỉ bảo đảm các lượt làm việc đã xong trước khi dùng kết quả; nó không hồi phục lần cập nhật đã bị mất. Ta cần bảo vệ phép tăng ngay khi nó xảy ra.</p>
+<h3 id="bai-3-muc-3">3.3. Atomic giải quyết vấn đề như thế nào?</h3>
+<p>Ta yêu cầu các lần tăng cùng một bộ đếm có hiệu lực riêng, không bị xen vào theo kiểu cả hai cùng lấy giá trị cũ rồi mất một lần tăng. OpenMP hỗ trợ điều này bằng chỉ thị Atomic. Đoạn mã thật trong <code>src/histogram_atomic.cpp</code>:</p>
+<pre><code class="language-cpp">#pragma omp atomic
+        counts[bin] += 1;
+</code></pre>
+<p>Một thứ tự hợp lệ: luồng 0 tăng bộ đếm từ 0 thành 1; luồng 1 tăng từ 1 thành 2. Nếu luồng 1 làm trước thì kết quả vẫn là 2. Atomic không phải tuyên bố toàn bộ chương trình chỉ có một luồng chạy. Nó bảo vệ thao tác cập nhật được hỗ trợ trên vị trí bộ nhớ đó. Không cần hình dung nó luôn là một loại khóa cụ thể hoặc luôn dùng đúng một lệnh máy.</p>
+<div class="lab" data-lab="race"></div>
+<h3 id="bai-3-muc-4">3.4. Vì sao chỉ đặt Atomic trước câu tăng?</h3>
+<p>Trong vòng lặp, các luồng đọc <code>data[i]</code>, tính <code>bin</code> rồi tăng <code>counts[bin]</code>. Mảng data không bị thay đổi; mỗi luồng có bin riêng. Chỉ phép cập nhật counts mới có nguy cơ xung đột. Nếu bọc cả quá trình đọc, tính và tăng trong một vùng Critical chung, các luồng phải lần lượt vào vùng đó, làm mất cơ hội xử lý đồng thời phần vốn độc lập. Critical có thể bảo vệ một khối nhiều lệnh; Atomic phù hợp với phép tăng đơn giản hiện tại.</p>
+<p>Hai luồng cập nhật bin 0 và bin 2 không nhất thiết bị tuần tự hóa như hai luồng cùng tăng bin 0. Tuy vậy, hai ô khác nhau có thể nằm trên cùng dòng cache; phần cứng vẫn có thể phải phối hợp quyền ghi. Đây là chi phí bộ nhớ, không làm Atomic mất tính đúng. Chưa cần học sâu cache coherence ở bài này.</p>
+<h3 id="bai-3-muc-5">3.5. Bin nóng và tranh chấp</h3>
+<p>Nếu mảng một triệu số phân bố đều, các luồng có xu hướng tăng nhiều bin khác nhau. Nếu 90% số là 0, hầu hết phép tăng nhắm vào counts[0]. Tưởng tượng bốn người ghi vào cùng một ô sổ: dù đã có quy tắc không ghi đè, họ vẫn cạnh tranh quyền cập nhật ô đó. Hiện tượng cạnh tranh gọi là contention; bin được cập nhật rất thường xuyên gọi là hot bin.</p>
+<p>Atomic đảm bảo kết quả đúng nhưng có chi phí đồng bộ; khi tranh chấp tăng, tốc độ có thể giảm. Điều đó giải thích vì sao dự án sinh hai phân phối Uniform và Skewed. Không được suy ra Atomic chắc chắn chậm hơn Serial hoặc Local chỉ từ lý thuyết; nhóm phải đo.</p>
+<h3 id="bai-3-muc-6">Chốt bài và tự kiểm tra</h3>
+<p>Race xuất phát từ nhiều luồng cùng sửa trạng thái chung không được bảo vệ, không phải do công thức bin sai. Atomic bảo vệ phép tăng bộ đếm; các phần độc lập vẫn chạy song song. Đợi ở cuối không thay thế Atomic. Tính đúng và tốc độ là hai vấn đề riêng.</p>
+<p><strong>Thử giải thích:</strong> Nếu counts[0] ban đầu bằng 5, hai luồng cùng tăng, kết quả đúng là gì? Nếu bỏ Atomic và cả hai đọc 5 trước khi ghi, mô hình mất cập nhật cho ra gì? Tại sao không đặt Atomic trước công thức tính bin?</p>
+<details class="answer"><summary>Xem lời giải</summary><p><strong>Lời giải:</strong> Đúng là 7. Mô hình lỗi có thể cho 6, nhưng code thật có data race và không có kết quả được đảm bảo. Bin là biến riêng, công thức chỉ đọc dữ liệu nên không cần Atomic ở đó.</p></details>
+<div class="chapter-end"><button class="done" data-done="3">Đánh dấu đã học</button></div></article><article class="chapter" id="bai-4" data-index="4"><h1>Bài 4. Histogram cục bộ rồi gộp (Local + Merge)</h1><p><em>Giai đoạn 1 · Hiểu phương án của TV2, chưa phải đọc mã triển khai của nhóm.</em></p>
+<h3 id="bai-4-muc-1">4.1. Đổi cách tổ chức thay vì bảo vệ từng lần ghi</h3>
+<p>Atomic giữ một bảng đếm chung và bảo vệ mỗi phép tăng. Nếu bin nóng khiến nhiều luồng cạnh tranh, có cách nào tránh việc cùng sửa một ô ngay từ đầu không? Có: phát cho mỗi luồng một bảng đếm riêng. Mỗi người tự ghi lên tờ giấy của mình, không cần giành quyền ghi với người khác. Khi mọi người đếm xong, ta cộng các bảng lại theo cột.</p>
+<p>Đó là Histogram cục bộ rồi gộp. “Cục bộ” nghĩa là bộ đếm riêng của từng luồng; “gộp” nghĩa là cộng số đếm của cùng bin giữa các luồng, không nối các mảng và không cộng giá trị ban đầu.</p>
+<h3 id="bai-4-muc-2">4.2. Tính tay bằng cùng dữ liệu</h3>
+<p>Dùng <code>[0,20,70,200,5,90,140,255]</code>, B=4, hai luồng. Luồng 0 nhận bốn phần tử đầu, luồng 1 nhận bốn phần tử cuối. Mỗi bên tạo bốn ô bằng 0 rồi tự tăng.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Luồng</th>
+<th>Dữ liệu</th>
+<th>Histogram riêng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0,20,70,200</td>
+<td>[2,1,0,1]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>5,90,140,255</td>
+<td>[1,1,1,1]</td>
+</tr>
+<tr>
+<td>Gộp</td>
+<td>Cộng từng cột</td>
+<td>[3,2,1,2]</td>
+</tr>
+</tbody>
+</table></div>
+<p>Vì sao kết quả đúng? Mỗi phần tử được giao đúng một luồng, mỗi luồng đếm đúng các phần tử của mình. Số lượng phần tử thuộc bin b trong toàn mảng bằng tổng số lượng thuộc bin b của các phần mảng không giao nhau. Hai cách tính chỉ khác thời điểm cập nhật kết quả toàn cục.</p>
+<div class="lab" data-lab="local"></div>
+<h3 id="bai-4-muc-3">4.3. Chi phí được chuyển đi đâu?</h3>
+<p>Khi quét dữ liệu, mỗi luồng chỉ sửa bảng riêng nên tránh tranh chấp cùng một bộ đếm giữa các luồng. Nhưng ta phải cấp phát và khởi tạo thêm các bảng, rồi cộng lại sau khi đếm. Với T luồng và B bin, cần khoảng T×B bộ đếm riêng (chưa tính kết quả cuối và các chi phí khác). Mỗi bộ đếm <code>uint64_t</code> thường chiếm 8 byte trong môi trường dự án. Nếu T=4, B=256, các bảng riêng cần 4×256×8 = 8192 byte, chưa tính mảng global 2048 byte. Với một cách gộp tuần tự đơn giản, gộp tốn O(T×B) lượt cộng. Cách gộp thực tế có thể được tổ chức khác.</p>
+<p>Nếu N rất lớn và B vừa phải, chi phí gộp có thể nhỏ so với số lượt đếm và chi phí Atomic tiết kiệm được. Nếu N nhỏ hoặc T×B lớn, khởi tạo/gộp có thể lấn át lợi ích. Các bảng riêng cần bố trí hợp lý để giảm ảnh hưởng cache; không phải cứ riêng logic là loại bỏ mọi chi phí phần cứng.</p>
+<h3 id="bai-4-muc-4">4.4. Tóm tắt sự khác nhau của ba cách</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Đặc điểm</th>
+<th>Serial</th>
+<th>Atomic</th>
+<th>Local + Merge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ai đếm?</td>
+<td>Một luồng</td>
+<td>Nhiều luồng</td>
+<td>Nhiều luồng</td>
+</tr>
+<tr>
+<td>Bộ đếm trong pha quét</td>
+<td>Một bảng</td>
+<td>Một bảng chung</td>
+<td>Một bảng riêng mỗi luồng</td>
+</tr>
+<tr>
+<td>Xử lý xung đột</td>
+<td>Không có cạnh tranh giữa luồng</td>
+<td>Bảo vệ mỗi phép tăng</td>
+<td>Tránh cùng sửa một bộ đếm trong pha đếm</td>
+</tr>
+<tr>
+<td>Công việc sau quét</td>
+<td>Trả kết quả</td>
+<td>Đợi vùng song song xong rồi trả</td>
+<td>Gộp các bảng rồi trả</td>
+</tr>
+<tr>
+<td>Chi phí đáng chú ý</td>
+<td>Duyệt N, khởi tạo B</td>
+<td>Đồng bộ, tranh chấp</td>
+<td>Bộ nhớ, khởi tạo/gộp</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cả ba trả cùng Histogram. Trong bản nguồn khảo sát, chỉ Serial và Atomic có triển khai thật. Website cũ có ví dụ Local + Merge đã kiểm thử theo báo cáo QA của nó; đó là ví dụ học, không chứng minh TV2 đã bàn giao mã.</p>
+<h3 id="bai-4-muc-5">Chốt bài và tự kiểm tra</h3>
+<p>Hãy nhớ câu “đếm riêng trước, cộng cùng cột sau”. Atomic giải quyết xung đột tại thời điểm ghi; Local + Merge tổ chức lại bộ nhớ để tránh xung đột trong pha đếm rồi kết hợp kết quả.</p>
+<p><strong>Thử làm:</strong> Với <code>[0,0,70,255]</code>, B=4, chia hai phần <code>[0,0]</code> và <code>[70,255]</code>. Tính bảng riêng rồi gộp. Nếu có tám luồng và 256 bin, các bảng riêng chiếm bao nhiêu byte với bộ đếm 8 byte?</p>
+<details class="answer"><summary>Xem lời giải</summary><p><strong>Lời giải:</strong> <code>[2,0,0,0]</code> và <code>[0,1,0,1]</code>, gộp <code>[2,1,0,1]</code>. Bộ nhớ các bảng riêng là 8×256×8 = 16384 byte (16 KiB), chưa tính global và phần phụ trợ.</p></details>
+<div class="chapter-end"><button class="done" data-done="4">Đánh dấu đã học</button></div></article><article class="chapter" id="bai-5" data-index="5"><h1>Bài 5. Cấu trúc mã nguồn, giao diện hàm và Serial</h1><p><em>Giai đoạn 2 · Bắt đầu đọc mã thật của TV1.</em></p>
+<h3 id="bai-5-muc-1">5.1. Bản đồ dự án: tìm chức năng ở đâu?</h3>
+<p>Hãy tưởng tượng người viết chương trình muốn tính Histogram. Họ phải có dữ liệu đầu vào, gọi đúng hàm và nhận mảng kết quả. Không phải mọi công việc đều nằm trong một tệp.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tệp</th>
+<th>Vai trò khi chương trình chạy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>include/histogram.hpp</code></td>
+<td>Khai báo kiểu dữ liệu, tên hàm, tham số; là thỏa thuận giữa các thành viên.</td>
+</tr>
+<tr>
+<td><code>src/histogram_serial.cpp</code></td>
+<td>Cài đặt cách đếm tuần tự.</td>
+</tr>
+<tr>
+<td><code>src/histogram_atomic.cpp</code></td>
+<td>Cài đặt cách đếm song song, bảo vệ bộ đếm chung.</td>
+</tr>
+<tr>
+<td><code>src/generate_data.cpp</code></td>
+<td>Tạo mảng byte cho kiểm thử và thực nghiệm.</td>
+</tr>
+<tr>
+<td><code>tests/test_histogram.cpp</code></td>
+<td>Gọi các hàm, đối chiếu đáp án; chứa <code>main()</code> của chương trình test.</td>
+</tr>
+<tr>
+<td><code>CMakeLists.txt</code></td>
+<td>Chỉ dẫn công cụ build cách ghép các tệp và liên kết OpenMP.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trong bản này, chương trình chạy được là chương trình kiểm thử. Không phải mỗi tệp <code>.cpp</code> là một ứng dụng độc lập có <code>main()</code>. Các hàm trong <code>src/</code> được biên dịch thành thư viện để chương trình khác gọi. Sau này runner của TV3 cũng sẽ sử dụng chúng. Khi giảng viên hỏi “đoạn đảm bảo không mất lần tăng ở đâu?”, bạn chỉ vào <code>src/histogram_atomic.cpp</code>, không chỉ chung chung vào thư mục src.</p>
+<h3 id="bai-5-muc-2">5.2. Vì sao cần tệp header?</h3>
+<p>Nếu ba thành viên tự đặt kiểu đầu vào, tên hàm và quy tắc bin theo ba cách khác nhau, khi ghép mã sẽ khó hoặc sai kết quả. Header là nơi quy định cách sử dụng các hàm mà không buộc người gọi phải biết chi tiết chúng làm việc ra sao. Giống như ổ cắm và phích cắm phải tương thích: TV3 chỉ cần gọi hàm với đúng tham số, TV1 có thể thay cách thực hiện bên trong miễn giữ giao diện và quy ước.</p>
+<p>Trích nguyên văn phần khai báo chính trong <code>include/histogram.hpp</code> (bỏ các comment giữa các khai báo):</p>
+<pre><code class="language-cpp">using Counts = std::vector&lt;std::uint64_t&gt;;
+
+enum class Distribution {
+    Uniform,
+    Skewed,
+};
+</code></pre>
+<p><code>vector</code> là mảng có kích thước thay đổi được. <code>using Counts = ...</code> đặt tên ngắn cho kiểu vector chứa bộ đếm 64 bit không dấu. Mỗi giá trị đầu vào chỉ cần 8 bit vì nằm trong 0–255. Nhưng một bin có thể chứa hàng triệu phần tử; nếu dùng bộ đếm 8 bit, sau 255 lần tăng sẽ không còn biểu diễn được kết quả. Dùng 64 bit giúp chứa số đếm rất lớn. <code>enum class</code> tạo hai lựa chọn có tên cho phân phối thay vì dùng số 0/1 khó nhớ.</p>
+<pre><code class="language-cpp">Counts histogram_serial(const std::vector&lt;std::uint8_t&gt;&amp; data,
+                        std::size_t bins);
+</code></pre>
+<p>Đọc từ trái sang phải: hàm tên <code>histogram_serial</code>, trả về <code>Counts</code>, nhận mảng byte <code>data</code> và số bin <code>bins</code>. <code>const</code> nói rằng hàm không được sửa mảng qua tham chiếu này; <code>&amp;</code> giúp truyền tham chiếu tới mảng đang có, thay vì sao chép cả mảng lớn. <code>size_t</code> là kiểu số nguyên không dấu thường dùng cho kích thước/chỉ số. Khi đọc <code>data.size()</code>, ta nhận N. Hàm không cần nhận N riêng vì vector đã biết độ dài.</p>
+<pre><code class="language-cpp">Counts histogram_atomic(const std::vector&lt;std::uint8_t&gt;&amp; data,
+                        std::size_t bins,
+                        int requested_threads);
+</code></pre>
+<p>Bản Atomic có thêm số luồng yêu cầu. Hai hàm dùng cùng kiểu trả về để dễ so sánh từng bin. Các hàm nằm trong <code>namespace mi4364</code>, giống một vùng tên chung, tránh trùng tên với hàm ở thư viện khác. <code>#pragma once</code> ở đầu header ngăn việc xử lý lặp lại nội dung header trong cùng đơn vị biên dịch.</p>
+<h3 id="bai-5-muc-3">5.3. Đọc hàm Serial từ đầu đến cuối</h3>
+<p>Trích nguyên văn thân hàm từ <code>src/histogram_serial.cpp</code>:</p>
+<pre><code class="language-cpp">Counts histogram_serial(const std::vector&lt;std::uint8_t&gt;&amp; data,
+                        std::size_t bins) {
+    if (bins == 0 || bins &gt; 256) {
+        throw std::invalid_argument("bins must be in 1..256");
+    }
+
+    // Bản tuần tự làm mốc kiểm tra tính đúng cho các phiên bản song song.
+    Counts counts(bins, 0);
+    for (std::uint8_t value : data) {
+        // Nhân trước khi chia nguyên để ánh xạ toàn miền 0..255 vào các bin.
+        const std::size_t bin = (static_cast&lt;std::size_t&gt;(value) * bins) / 256;
+        ++counts[bin];
+    }
+    return counts;
+}
+</code></pre>
+<p><strong>Bước 1 — Từ chối tham số sai.</strong> Nếu B bằng 0 hoặc lớn hơn 256, hàm ném ngoại lệ <code>std::invalid_argument</code>. Đây là cách báo cho người gọi rằng tham số không hợp lệ, thay vì âm thầm tạo kết quả sai. Quy ước này cần được giữ trong các phiên bản khác. <code>||</code> nghĩa là “hoặc”. Vì B là <code>size_t</code> không dấu nên không cần một nhánh kiểm tra B âm trong hàm; người nhập giá trị từ ngoài cần kiểm tra trước khi chuyển kiểu.</p>
+<p><strong>Bước 2 — Tạo bảng đếm.</strong> <code>Counts counts(bins, 0)</code> không phải đặt biến counts bằng bins. Nó tạo một vector gồm đúng B phần tử, mỗi phần tử bằng 0. B=4 thì <code>[0,0,0,0]</code>.</p>
+<p><strong>Bước 3 — Duyệt dữ liệu.</strong> Cú pháp <code>for (std::uint8_t value : data)</code> đọc lần lượt từng giá trị trong mảng. Ở mỗi vòng, <code>value</code> là giá trị hiện tại, không phải chỉ số. Chuyển <code>value</code> sang <code>size_t</code> để tính công thức với kiểu phù hợp; <code>static_cast</code> là phép chuyển kiểu rõ ràng. Với value=200, B=4, 800/256 bằng 3 theo chia nguyên.</p>
+<p><strong>Bước 4 — Cập nhật.</strong> <code>++counts[bin]</code> tăng bộ đếm tương ứng lên 1. Chẳng hạn counts đang <code>[2,1,0,0]</code>, bin=3 thì thành <code>[2,1,0,1]</code>. Nếu viết <code>counts[bin] += value</code> thì sẽ tính tổng các giá trị trong bin, không còn là Histogram số đếm.</p>
+<p><strong>Bước 5 — Trả kết quả.</strong> Sau khi vòng lặp kết thúc, <code>return counts</code> trả vector. Nếu data rỗng, vòng lặp không chạy nhưng vẫn trả B số 0, đúng quy ước. Không trả vector rỗng khi B hợp lệ.</p>
+<p>Chi phí thời gian gồm tạo B bộ đếm và N lượt quét, nên O(N+B). Bộ nhớ bổ sung của bảng đếm là O(B), không tính mảng đầu vào. Ý nghĩa của ký hiệu O ở đây là mức tăng số công việc khi kích thước tăng, không phải số giây thực tế.</p>
+<h3 id="bai-5-muc-4">Chốt bài và tự kiểm tra</h3>
+<p>Header là giao diện, tệp cpp là cách thực hiện, test gọi hàm. Bản Serial là cách dễ hiểu nhất để kiểm tra quy tắc bin và làm mốc thời gian. Nó không mặc nhiên đúng chỉ vì là tuần tự; vẫn cần đáp án tính tay.</p>
+<p><strong>Thử giải thích:</strong> <code>Counts counts(bins, 0)</code> tạo ra gì với bins=16? Với input rỗng, hàm trả gì? Tại sao data được truyền bằng <code>const &amp;</code>?</p>
+<details class="answer"><summary>Xem lời giải</summary><p><strong>Lời giải:</strong> Mảng 16 bộ đếm bằng 0; input rỗng vẫn trả mảng đó. Tham chiếu tránh sao chép mảng lớn, const ngăn sửa qua tham chiếu, phù hợp dữ liệu chỉ đọc.</p></details>
+<div class="chapter-end"><button class="done" data-done="5">Đánh dấu đã học</button></div></article><article class="chapter" id="bai-6" data-index="6"><h1>Bài 6. OpenMP và mã nguồn Atomic</h1><p><em>Giai đoạn 2 · Bài quan trọng nhất của TV1.</em></p>
+<h3 id="bai-6-muc-1">6.1. OpenMP giúp chúng ta làm gì?</h3>
+<p>Ở bài 2, ta biết phải chia các lượt lặp cho nhiều luồng. Nếu tự tạo luồng thủ công, bạn cần quyết định tạo bao nhiêu luồng, giao chỉ số nào cho ai, chờ tất cả hoàn thành. OpenMP cho phép chỉ dẫn trình biên dịch và thư viện runtime thực hiện phần tổ chức đó bằng các chỉ thị <code>#pragma omp ...</code>. Nó không tự sửa thuật toán sai; người lập trình phải chỉ ra vùng song song và bảo vệ dữ liệu cần thiết.</p>
+<p>Dự án dùng OpenMP trên CPU, không phải CUDA trên GPU. Vì cần hỗ trợ OpenMP, CMake tìm gói OpenMP CXX và liên kết <code>OpenMP::OpenMP_CXX</code>. Nếu chỉ chép pragma vào một chương trình không bật hỗ trợ OpenMP, không thể coi chương trình đã chạy song song.</p>
+<h3 id="bai-6-muc-2">6.2. Đọc hàm Atomic thật</h3>
+<p>Nguyên văn từ <code>src/histogram_atomic.cpp</code>:</p>
+<pre><code class="language-cpp">Counts histogram_atomic(const std::vector&lt;std::uint8_t&gt;&amp; data,
+                        std::size_t bins,
+                        int requested_threads) {
+    if (bins == 0 || bins &gt; 256) {
+        throw std::invalid_argument("bins must be in 1..256");
+    }
+    if (requested_threads &lt;= 0) {
+        throw std::invalid_argument("requested_threads must be positive");
+    }
+    // Chỉ số vòng lặp OpenMP dùng int64_t; từ chối dữ liệu vượt giới hạn này.
+    if (data.size() &gt; static_cast&lt;std::size_t&gt;(
+                          std::numeric_limits&lt;std::int64_t&gt;::max())) {
+        throw std::length_error("input is too large for the OpenMP loop index");
+    }
+
+    Counts counts(bins, 0);
+    const auto n = static_cast&lt;std::int64_t&gt;(data.size());
+
+    // Chia các chỉ số đầu vào cho các luồng; mỗi luồng đọc một phần dữ liệu.
+#pragma omp parallel for schedule(static) num_threads(requested_threads)
+    for (std::int64_t i = 0; i &lt; n; ++i) {
+        const std::size_t bin =
+            (static_cast&lt;std::size_t&gt;(data[static_cast&lt;std::size_t&gt;(i)]) * bins) /
+            256;
+        // Nhiều giá trị có thể rơi vào cùng bin: atomic tránh mất lần tăng.
+#pragma omp atomic
+        counts[bin] += 1;
+    }
+    return counts;
+}
+</code></pre>
+<p>Nhìn tổng thể trước: kiểm tra đầu vào → tạo bảng đếm chung → chia N lượt lặp → mỗi lượt đọc một byte, tính bin, tăng an toàn → chờ kết thúc vùng song song → trả bảng. Công thức không khác Serial. Khác biệt chính là cách duyệt và cách tăng bộ đếm.</p>
+<h3 id="bai-6-muc-3">6.3. Ba điều kiện kiểm tra đầu vào</h3>
+<p>Điều kiện B giống bản Serial. Điều kiện <code>requested_threads &lt;= 0</code> từ chối yêu cầu số luồng không dương. Điều kiện thứ ba hơi khó nhìn: <code>std::numeric_limits&lt;std::int64_t&gt;::max()</code> là giá trị lớn nhất kiểu số nguyên có dấu 64 bit. Code chọn <code>int64_t</code> làm kiểu chỉ số vòng lặp OpenMP; <code>data.size()</code> trả <code>size_t</code>. Trước khi ép size sang int64_t, cần bảo đảm kích thước biểu diễn được để không làm sai giới hạn vòng lặp. Không có quy tắc chung nói OpenMP chỉ chấp nhận int64_t; đây là lựa chọn của dự án.</p>
+<p><code>const auto n = ...</code> tạo n bằng kích thước mảng sau khi chuyển kiểu; <code>auto</code> để compiler suy ra kiểu, <code>const</code> để không đổi n. Mảng counts được tạo một lần bên ngoài vùng song song. Đây là lý do mọi luồng cùng nhìn thấy cùng bảng đếm.</p>
+<h3 id="bai-6-muc-4">6.4. Đọc chỉ thị <code>parallel for schedule(static) num_threads(...)</code></h3>
+<p><code>parallel for</code> kết hợp việc tạo nhóm luồng và phân phối các lượt lặp của vòng for ngay sau nó. Với N=8 và yêu cầu hai luồng, một cách phân chia hợp lý là 0–3 cho luồng 0 và 4–7 cho luồng 1. Khi một luồng nhận chỉ số i, nó lấy đúng <code>data[i]</code>; không cần tự tính điểm bắt đầu/kết thúc trong code hiện tại.</p>
+<p><code>schedule(static)</code> yêu cầu phân phối lượt lặp theo lịch tĩnh, phân chia gần đều khi không đặt chunk. Vì công thức bin có lượng tính toán khá giống nhau ở mọi phần tử, lịch tĩnh là điểm khởi đầu hợp lý, tránh phải liên tục điều phối từng phần việc nhỏ. Tuy nhiên, số lượt gần bằng nhau không đảm bảo thời gian mỗi luồng bằng nhau: có thể một luồng gặp nhiều lần tranh chấp hơn.</p>
+<p><code>num_threads(requested_threads)</code> đưa ra yêu cầu về kích thước nhóm luồng. Runtime có thể sử dụng ít hơn tùy giới hạn và điều kiện thực thi. Code hiện tại không đo số luồng thực tế trong vùng. Khi benchmark, nhóm cần bổ sung cơ chế ghi nhận tại đúng vùng song song; gọi <code>omp_get_num_threads()</code> ở ngoài vùng thường chỉ trả 1. Không tự giả định yêu cầu 4 nghĩa là đã chạy đúng 4 luồng.</p>
+<h3 id="bai-6-muc-5">6.5. Biến nào dùng chung, biến nào riêng?</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Biến</th>
+<th>Vai trò</th>
+<th>Vì sao an toàn hoặc cần bảo vệ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data</code></td>
+<td>Chung, chỉ đọc</td>
+<td>Không có sửa dữ liệu trong vòng lặp.</td>
+</tr>
+<tr>
+<td><code>bins</code>, <code>n</code></td>
+<td>Chung, không đổi trong vùng</td>
+<td>Mọi luồng dùng cùng quy tắc và giới hạn.</td>
+</tr>
+<tr>
+<td><code>i</code></td>
+<td>Chỉ số vòng lặp riêng</td>
+<td>Mỗi lượt được OpenMP giao đúng một lần.</td>
+</tr>
+<tr>
+<td><code>bin</code></td>
+<td>Biến cục bộ trong thân vòng</td>
+<td>Mỗi lượt tính bin riêng, không giẫm kết quả tạm nhau.</td>
+</tr>
+<tr>
+<td><code>counts</code></td>
+<td>Mảng chung, có ghi</td>
+<td>Các luồng có thể cùng nhắm một bin, nên dùng Atomic.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trong code thật, <code>data[static_cast&lt;std::size_t&gt;(i)]</code> chuyển i sang kiểu chỉ số phù hợp với vector; i không âm trong vòng lặp. Sau đó chuyển giá trị byte sang size_t trước khi nhân bins. Với i=4, data[4]=5, B=4, bin=0. Nếu luồng khác cũng có bin=0, chỉ câu <code>counts[bin] += 1</code> cần được bảo vệ như đã học.</p>
+<h3 id="bai-6-muc-6">6.6. Tại sao <code>return counts</code> nằm sau vòng lặp?</h3>
+<p>Ở cuối cấu trúc kết hợp parallel for hiện tại, nhóm luồng phải hoàn tất và vùng song song kết thúc trước khi luồng tiếp tục câu return. Vì vậy kết quả đầy đủ mới được trả cho người gọi. Đồng bộ cuối bảo đảm tất cả lượt đếm hoàn tất; Atomic bảo đảm không mất lần tăng trong quá trình đếm. Hai cơ chế có nhiệm vụ khác nhau.</p>
+<p>Nếu bỏ <code>#pragma omp atomic</code>, chương trình vẫn có thể biên dịch, thậm chí có lúc test nhỏ vẫn cho đúng, nhưng không được đảm bảo đúng khi nhiều luồng xung đột. Nếu bỏ parallel for và vẫn giữ cách quét một luồng, không còn mục đích tăng tốc song song. Nếu chuyển <code>Counts counts</code> vào trong vòng lặp, mỗi lượt tạo bảng mới và kết quả không còn được tích lũy như thiết kế.</p>
+<h3 id="bai-6-muc-7">Chốt bài và tự kiểm tra</h3>
+<p>Đọc được hàm theo luồng xử lý quan trọng hơn thuộc mọi chữ trong pragma. Ba điểm cần chỉ trực tiếp khi bảo vệ: chỉ thị parallel for chia việc, công thức bin giống Serial, chỉ thị atomic bảo vệ phép tăng. Bản Atomic của bạn dùng một bảng kết quả chung, không phải mỗi luồng một bảng.</p>
+<p><strong>Thử trả lời:</strong> Vì sao chọn lịch static? Nếu N=2 và yêu cầu bốn luồng có bỏ sót phần tử không? Vì sao chỉ số i riêng còn counts chung? Atomic và đồng bộ cuối giải quyết hai vấn đề gì?</p>
+<details class="answer"><summary>Xem lời giải</summary><p><strong>Lời giải:</strong> Static phù hợp công việc từng lượt khá đồng đều; mỗi lượt vẫn phải được phân phối đúng một lần, một số luồng có thể không có việc. i là biến vòng lặp riêng, counts được tạo trước vùng song song. Atomic bảo vệ lần tăng; kết thúc vùng đảm bảo tất cả lượt đã hoàn thành trước khi trả kết quả.</p></details>
+<div class="chapter-end"><button class="done" data-done="6">Đánh dấu đã học</button></div></article><article class="chapter" id="bai-7" data-index="7"><h1>Bài 7. Bộ sinh dữ liệu Uniform và Skewed</h1><p><em>Giai đoạn 2 · Hiểu vì sao dữ liệu quyết định ý nghĩa của thí nghiệm.</em></p>
+<h3 id="bai-7-muc-1">7.1. Tại sao không dùng một mảng ngẫu nhiên duy nhất?</h3>
+<p>Tưởng tượng hai người đếm một triệu phiếu. Nếu phiếu chia đều giữa 256 hộp, hai người ít phải cùng tăng một hộp hơn. Nếu gần như mọi phiếu đều thuộc hộp 0, họ liên tục cập nhật đúng một vị trí. Số phần tử không đổi, công thức không đổi, nhưng mức độ tranh chấp có thể khác đáng kể. Để khảo sát điều đó, nhóm cần chủ động tạo hai loại dữ liệu, thay vì chỉ chọn một mảng ngẫu nhiên rồi đo.</p>
+<ul>
+<li>Uniform: mỗi giá trị nguyên 0–255 có xác suất được sinh ra như nhau. Điều này không có nghĩa một mẫu hữu hạn có đúng số phần tử bằng nhau ở mọi bin. Khi B chia hết 256, xác suất các bin bằng nhau; số đếm thực tế vẫn dao động.</li>
+<li>Skewed: ép phần nguyên của 90% N phần tử bằng 0; phần còn lại sinh đều trong 0–255, sau đó xáo trộn. Số 0 có thể được sinh thêm ở phần còn lại. Vì 0 luôn thuộc bin 0, bin này có nhiều cập nhật.</li>
+</ul>
+<h3 id="bai-7-muc-2">7.2. Seed là gì?</h3>
+<p>Máy dùng bộ sinh số giả ngẫu nhiên: một thuật toán tạo chuỗi số nhìn có vẻ ngẫu nhiên từ trạng thái ban đầu. Seed là giá trị dùng để khởi tạo trạng thái. Khi dùng cùng tham số và cùng cách cài đặt thư viện, ta tái tạo được cùng chuỗi. Seed khác thường tạo chuỗi khác, nhưng không có định lý bảo đảm mọi mảng ngắn từ hai seed khác nhau đều khác nhau.</p>
+<p>Trong thực nghiệm, tốt nhất sinh mảng một lần rồi đưa chính mảng đó cho Serial, Atomic và Local. Chỉ nói “cùng seed” chưa đủ nếu các bản dùng bộ sinh khác hoặc môi trường thư viện khác. Dùng lại mảng bảo đảm mọi thuật toán đếm đúng cùng dữ liệu, tránh biến sự khác biệt dữ liệu thành sự khác biệt thời gian.</p>
+<h3 id="bai-7-muc-3">7.3. Đọc mã generator</h3>
+<p>Trích nguyên văn các dòng khởi tạo và nhánh Uniform trong <code>src/generate_data.cpp</code> (đoạn trích, không phải hàm hoàn chỉnh):</p>
+<pre><code class="language-cpp">    std::mt19937_64 engine(seed);
+    std::uniform_int_distribution&lt;int&gt; byte_value(0, 255);
+    std::vector&lt;std::uint8_t&gt; data(n);
+
+    switch (distribution) {
+        case Distribution::Uniform:
+            // Mọi giá trị byte 0..255 có cùng xác suất được sinh ra.
+            for (auto&amp; value : data) {
+                value = static_cast&lt;std::uint8_t&gt;(byte_value(engine));
+            }
+            break;
+</code></pre>
+<p><code>engine</code> tạo chuỗi số giả ngẫu nhiên, <code>byte_value(engine)</code> lấy một giá trị theo phân phối nguyên đều trong miền 0–255. Vector data được tạo với n phần tử byte, ban đầu bằng 0. <code>auto&amp; value</code> tham chiếu trực tiếp phần tử trong vector, cho phép gán giá trị mới vào đúng vị trí. Nếu bỏ <code>&amp;</code>, vòng lặp sẽ sửa bản sao và vector không nhận giá trị. <code>switch</code> chọn nhánh theo Distribution; <code>break</code> rời nhánh khi xong.</p>
+<p>Nhánh Skewed thật:</p>
+<pre><code class="language-cpp">        case Distribution::Skewed: {
+            // Tính floor(0,9*n) theo thương và dư để tránh tràn khi n rất lớn.
+            const std::size_t forced_zero_count =
+                (n / 10) * 9 + ((n % 10) * 9) / 10;
+            // Phần đầu mặc định bằng 0; chỉ sinh ngẫu nhiên phần còn lại.
+            for (std::size_t i = forced_zero_count; i &lt; n; ++i) {
+                data[i] = static_cast&lt;std::uint8_t&gt;(byte_value(engine));
+            }
+            // Xáo trộn để mô phỏng dữ liệu lệch mà không gom số 0 ở đầu mảng.
+            std::shuffle(data.begin(), data.end(), engine);
+            break;
+        }
+</code></pre>
+<p>Biểu thức tính 90% có vẻ dài nhưng chỉ là cách tính an toàn hơn. Với N=23, chia nguyên 23/10=2, dư 23%10=3. Lấy 2×9 + floor(3×9/10) = 18+2=20, đúng floor(0,9×23)=20. Không nhân toàn bộ n với 9 trước, tránh tràn số khi n rất lớn. Vì data ban đầu bằng 0, giữ nguyên 20 ô đầu, sinh ngẫu nhiên ba ô cuối. Rồi shuffle xáo trộn vị trí: không thay đổi Histogram, nhưng tránh đặt toàn bộ số 0 cố định ở đầu khiến phân chia các đoạn liên tiếp có đặc điểm quá khác nhau.</p>
+<p>Nếu n=10, ép 9 số 0, số cuối có thể là 0. Nếu B=4, số cuối cũng có thể là 20 — không phải 0 nhưng vẫn thuộc bin 0. Vậy bin 0 có thể chứa cả 10 phần tử mà chỉ có 9 giá trị bằng 0. Cần phân biệt số lượng số 0 và số lượng thuộc bin 0.</p>
+<p>Hàm cuối cùng trả data, nếu distribution không thuộc hai lựa chọn thì ném <code>invalid_argument</code>. Generator không có nhiệm vụ tính Histogram và không nằm trong khoảng bấm giờ thuật toán.</p>
+<div class="lab" data-lab="distribution"></div>
+<h3 id="bai-7-muc-4">Chốt bài và tự kiểm tra</h3>
+<p>Uniform và Skewed dùng để thay đổi mức tập trung vào bin, giúp đặt giả thuyết về tranh chấp Atomic. Không coi các mảng minh họa trên web là đầu ra chính xác của <code>mt19937_64</code>. Tính tái lập cần giữ tham số, môi trường và tốt nhất dùng cùng mảng.</p>
+<p><strong>Thử làm:</strong> N=103 thì forced_zero_count là bao nhiêu? Nếu không shuffle thì phân phối số đếm cuối có thay đổi không? Vì sao không tính thời gian generator vào thời gian Histogram?</p>
+<details class="answer"><summary>Xem lời giải</summary><p><strong>Lời giải:</strong> 10×9 + floor(3×9/10)=92. Shuffle chỉ đổi vị trí, không đổi số đếm; nó ảnh hưởng cách các đoạn dữ liệu được giao. Generator là chuẩn bị đầu vào chung, tách thời gian để đo thuật toán một cách công bằng.</p></details>
+<div class="chapter-end"><button class="done" data-done="7">Đánh dấu đã học</button></div></article><article class="chapter" id="bai-8" data-index="8"><h1>Bài 8. Kiểm thử, biên dịch và chạy chương trình</h1><p><em>Giai đoạn 2 · Hiểu bộ test thật, không chỉ nhìn dòng PASS.</em></p>
+<h3 id="bai-8-muc-1">8.1. Kiểm thử trả lời câu hỏi gì?</h3>
+<p>Giả sử bạn có hai chương trình, một chạy 1 giây và một chạy 0,1 giây, nhưng bản nhanh đếm thiếu một nửa dữ liệu. Ta không thể nói nó giải bài toán tốt hơn. Kiểm thử tính đúng phải đi trước đo hiệu năng. Test tốt tạo dữ liệu có mục đích, xác định kết quả mong đợi rồi so kết quả thật.</p>
+<p>Hai cách đối chiếu bổ sung nhau: đáp án tính tay (độc lập với code) kiểm tra công thức và các trường hợp biên; bản Serial làm tham chiếu trên dữ liệu lớn giúp so nhanh với Atomic. Nếu Serial và Atomic cùng dùng công thức sai, chúng có thể cùng sai mà vẫn bằng nhau; vì thế cần các ca tính tay. Tổng bằng N là điều kiện cần chứ không đủ.</p>
+<h3 id="bai-8-muc-2">8.2. Các hàm test làm gì?</h3>
+<p>Trong <code>tests/test_histogram.cpp</code>, hàm <code>require</code> tự xây dựng cơ chế báo lỗi:</p>
+<pre><code class="language-cpp">void require(bool condition, const std::string&amp; message) {
+    if (!condition) {
+        throw std::runtime_error(message);
+    }
+}
+</code></pre>
+<p>Nếu điều kiện đúng thì không làm gì và chương trình tiếp tục; nếu sai thì ném ngoại lệ với thông báo. <code>main()</code> bao toàn bộ các nhóm test trong try/catch: nếu tất cả chạy qua, in <code>All histogram tests passed.</code> và trả mã 0. Nếu có ngoại lệ chuẩn thoát ra, catch in <code>Histogram test failed: ...</code> và trả mã 1. CTest nhìn mã thoát của executable để biết pass/fail. Vì test dừng khi gặp ngoại lệ, pass một lần không phải là danh sách riêng từng phép kiểm.</p>
+<p><code>check_counts</code> nhận data, bins và expected (mảng đáp án), gọi Serial rồi kiểm <code>serial == expected</code> và tổng qua <code>std::accumulate</code>. Sau đó chạy Atomic với số luồng yêu cầu 1,2,4 và so từng vector với expected. Trong C++, <code>vector == vector</code> so kích thước và giá trị các phần tử tương ứng, không chỉ so tổng.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nhóm test trong source</th>
+<th>Mục đích, ví dụ và lỗi có thể bắt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_hand_calculated_cases</code></td>
+<td>B=16,64,256, input rỗng, chỉ 0, chỉ 255, và <code>[0,15,16,255]</code>. Bắt lỗi bin biên, sai độ dài output.</td>
+</tr>
+<tr>
+<td><code>test_loop_partitioning</code></td>
+<td>N=2 và N=5, số luồng yêu cầu có thể lớn hơn N hoặc N không chia hết. Bắt lỗi bỏ sót lượt cuối.</td>
+</tr>
+<tr>
+<td><code>test_generator_and_contention</code></td>
+<td>N=100003, cùng/đổi seed, kiểm số phần tử và số 0; 2 phân phối × 3 B × 4 mức luồng yêu cầu × 3 lần đối chiếu Atomic với Serial. Thêm mảng 4097 số 0.</td>
+</tr>
+<tr>
+<td><code>test_invalid_arguments</code></td>
+<td>Serial B=0; Atomic B=257; Atomic số luồng=0. Đòi đúng loại ngoại lệ <code>invalid_argument</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ví dụ <code>[0,15,16,255]</code>, B=16: 0 và 15 cùng bin 0, 16 thuộc bin 1, 255 thuộc bin 15. Với B=64, chúng thuộc bin 0,3,4,63. Ca này phân biệt được công thức đúng với cách chia sai ở ranh giới. Mảng toàn 0 khiến mọi lượt tăng nhắm cùng bin, có thể phát hiện lỗi thiếu đồng bộ; chạy test nhiều lần tăng cơ hội phát hiện một số lỗi, không chứng minh mọi interleaving đều đúng.</p>
+<h3 id="bai-8-muc-3">8.3. Kiểm tra ngoại lệ hoạt động ra sao?</h3>
+<p>Trích ca đầu trong <code>test_invalid_arguments</code>:</p>
+<pre><code class="language-cpp">    bool rejected = false;
+    try {
+        (void)mi4364::histogram_serial({1}, 0);
+    } catch (const std::invalid_argument&amp;) {
+        rejected = true;
+    }
+    require(rejected, "serial accepted zero bins");
+</code></pre>
+<p>Đầu tiên giả định chưa từ chối (<code>false</code>). Gọi hàm với B=0. Nếu hàm ném đúng invalid_argument, catch đặt rejected=true, require đạt. Nếu hàm không ném, rejected vẫn false, require báo lỗi. Nếu hàm ném ngoại lệ loại khác, catch này không bắt; nó thoát khỏi đoạn test, bỏ qua require ngay sau đó và đi tới catch phù hợp ở ngoài (main bắt std::exception). Đây không phải trường hợp rejected=true. Test kiểm giao diện từ chối đúng cách, không chỉ kiểm việc chương trình không bị treo.</p>
+<p>Cảnh báo signed/unsigned ở phép so <code>std::count(...) &gt;= (n*9)/10</code> trong test generator xuất phát từ hai kiểu số khác dấu. Với n cố định và số đếm không âm, test đang chạy qua; cảnh báo cần xử lý sạch khi hoàn thiện mã, nhưng không phải bằng chứng Histogram sai.</p>
+<h3 id="bai-8-muc-4">8.4. Build và test khác nhau như thế nào?</h3>
+<p>Một file C++ là văn bản; CPU không chạy trực tiếp văn bản đó. G++ biên dịch các đơn vị nguồn và liên kết thành executable. CMake đọc cấu hình, tìm compiler và OpenMP, tạo quy tắc build. Ninja thực hiện các quy tắc. CTest chạy executable đã đăng ký, đọc mã thoát và báo trạng thái.</p>
+<p><code>CMakeLists.txt</code> thật có các chỉ dẫn sau (trích một số dòng, không phải toàn tệp):</p>
+<pre><code class="language-cmake">set(CMAKE_CXX_STANDARD 17)
+find_package(OpenMP REQUIRED COMPONENTS CXX)
+</code></pre>
+<p>Thư viện <code>histogram</code> gom serial, atomic, generator; khai báo <code>include</code> và liên kết OpenMP. <code>add_executable(test_histogram tests/test_histogram.cpp)</code> tạo target chương trình test. <code>target_link_libraries(test_histogram PRIVATE histogram)</code> kết nối test với thư viện. Cuối cùng:</p>
+<pre><code class="language-cmake">add_test(NAME histogram_correctness COMMAND test_histogram)
+</code></pre>
+<p>Tên target là <code>test_histogram</code>, tên ca trong CTest là <code>histogram_correctness</code>. <code>1/1</code> nghĩa là một ca đăng ký CTest chạy đạt, không có nghĩa chỉ thử một mảng. Nó cũng không chứng minh đúng cho mọi đầu vào, càng không chứng minh nhanh hơn Serial.</p>
+<h3 id="bai-8-muc-5">8.5. Chạy lại trên Windows</h3>
+<p>Với folder của bạn, trước đó đã kiểm tra bốn file portable tồn tại. Chạy từ PowerShell (nếu giữ nguyên đường dẫn):</p>
+<pre><code class="language-powershell">cd "E:\TTSS+OOP\TTSS\BTL_MI4364_Histogram"
+$toolBin = (Resolve-Path "build-toolchain/mingw64/bin").Path
+$env:PATH = "$toolBin;$env:PATH"
+g++ --version
+cmake --version
+ninja --version
+ctest --version
+cmake -S . -B build-quick -G Ninja -DCMAKE_BUILD_TYPE=Release
+if ($LASTEXITCODE -ne 0) { throw 'Configure failed' }
+cmake --build build-quick
+if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+ctest --test-dir build-quick --output-on-failure
+</code></pre>
+<p>Configure chuẩn bị build; build tạo EXE; test chạy EXE. Thư mục build-quick mới giúp tránh cache của lần build cũ. Nếu CMake tìm thấy OpenMP và test báo Passed, môi trường đã chạy được dự án. PATH chỉ áp dụng tab hiện tại. <code>ctest --test-dir</code> cần CMake 3.20 trở lên dù dự án khai báo mức configure tối thiểu 3.16; với bản cũ hơn có thể <code>cd build-quick</code> rồi <code>ctest --output-on-failure</code>. Release phù hợp đo vì có tối ưu hóa; khi đo phải thống nhất compiler/cấu hình. Chưa có runner benchmark thật trong snapshot, nên không thể đưa lệnh benchmark chính thức.</p>
+<h3 id="bai-8-muc-6">Chốt bài và tự kiểm tra</h3>
+<p><strong>Thử giải thích:</strong> Vì sao hai bản cùng trả tổng N vẫn có thể sai? <code>test_histogram.exe</code> và <code>histogram_correctness</code> có phải một tên không? Khi test đạt, ta đã chứng minh Atomic nhanh hơn chưa?</p>
+<details class="answer"><summary>Xem lời giải</summary><p><strong>Lời giải:</strong> Số đếm sai ở hai bin có thể bù nhau. EXE là chương trình, histogram_correctness là tên ca CTest chạy chương trình đó. Test chỉ kiểm tính đúng trong phạm vi các ca đã chạy, không đo hiệu năng.</p></details>
+<div class="chapter-end"><button class="done" data-done="8">Đánh dấu đã học</button></div></article><article class="chapter" id="bai-9" data-index="9"><h1>Bài 9. PCAM: từ bài toán đến thiết kế song song</h1><p><em>Giai đoạn 3 · Hiểu cách thiết kế, không học thuộc bốn chữ tiếng Anh.</em></p>
+<h3 id="bai-9-muc-1">9.1. PCAM giải quyết vấn đề gì?</h3>
+<p>Khi biết một bài toán có thể chia cho nhiều luồng, ta vẫn phải quyết định chia cái gì, các phần có cần phối hợp không, chia nhỏ đến đâu, và giao cho tài nguyên xử lý như thế nào. PCAM là một phương pháp suy nghĩ có hệ thống về bốn quyết định đó. Nó không phải một thư viện hay bốn hàm được gọi lần lượt trong chương trình. Bản thảo của nhóm nằm ở <code>docs/pcam_histogram.md</code>.</p>
+<h3 id="bai-9-muc-2">9.2. P — Partitioning (chia bài toán)</h3>
+<p>Trở lại mảng tám phần tử. Nếu chỉ nói “chia bài toán cho hai luồng” thì chưa đủ: chia theo bin hay theo chỉ số? Trong dự án, ta chia theo chỉ số đầu vào. Mỗi tác vụ nhỏ có thể hiểu là xử lý một phần tử: đọc giá trị, xác định bin, tạo một đóng góp +1 cho bin đó.</p>
+<p>Ví dụ dữ liệu <code>[0,20,70,200,5,90,140,255]</code> tạo tám đóng góp lần lượt vào bin <code>[0,0,1,3,0,1,2,3]</code>. Các tác vụ không cần chờ nhau để tính chỉ số bin. Nếu chia theo bin một cách ngây thơ, mỗi luồng có thể phải duyệt lại toàn bộ input để tìm những phần tử thuộc bin mình, lặp lại việc đọc không cần thiết. Chia theo chỉ số giúp mỗi phần tử được xử lý đúng một lần.</p>
+<h3 id="bai-9-muc-3">9.3. C — Communication (phối hợp và kết hợp đóng góp)</h3>
+<p>Các tác vụ độc lập khi tính bin, nhưng đầu ra chỉ có B bộ đếm. Đóng góp của hai phần tử 0 và 5 đều vào bin 0; nếu các tác vụ nằm trên hai luồng, phải xử lý việc kết hợp đóng góp.</p>
+<p>Ở bản Atomic, các luồng ghi trực tiếp vào bảng chung; phép tăng cần đồng bộ. Ở Local + Merge, chúng ghi bảng riêng và kết hợp sau. Cả hai cách đều phải làm cho các đóng góp đi đến cùng kết quả cuối. “Communication” trong bộ nhớ chung không nhất thiết là gửi thông điệp qua mạng; có thể là truy cập chia sẻ, đồng bộ và gộp kết quả. Đó là nội dung thiết kế cốt lõi khi so sánh hai bản.</p>
+<h3 id="bai-9-muc-4">9.4. A — Agglomeration (gom tác vụ nhỏ thành nhóm việc)</h3>
+<p>Tưởng tượng mỗi phần tử là một tờ phiếu. Nếu mỗi khi xử lý một phiếu lại tạo một luồng mới, chi phí tổ chức có thể lớn hơn công việc đếm. Ta gom nhiều lượt lặp thành nhóm việc để một luồng xử lý nhiều phần tử. Ví dụ gom các chỉ số 0–3 thành một khối, 4–7 thành khối khác. Việc gom giúp giảm chi phí quản lý, đồng thời thuận lợi cho đọc mảng liên tiếp.</p>
+<p>Lưu ý sự khác nhau rất quan trọng: Agglomeration là gom <strong>công việc</strong> thành nhóm hợp lý. Merge trong Local + Merge là gom <strong>kết quả</strong> theo bin. Hai việc khác nhau. Nếu giảng viên hỏi, đừng trả lời A trong PCAM là cộng các histogram cục bộ.</p>
+<h3 id="bai-9-muc-5">9.5. M — Mapping (giao việc cho tài nguyên thực thi)</h3>
+<p>Sau khi có các nhóm công việc, ta cần giao chúng cho các luồng. Trong ví dụ, giao khối 0–3 cho luồng 0, khối 4–7 cho luồng 1. Code Atomic sử dụng <code>parallel for schedule(static) num_threads(requested_threads)</code> để runtime tổ chức nhóm luồng và phân phối các lượt lặp. Khi không chỉ định chunk, static chia gần đều nhưng không hứa chính xác ranh giới khối như ví dụ.</p>
+<p>Mục tiêu là tránh bỏ sót và hạn chế tình trạng một luồng quá nhiều việc trong khi luồng khác rảnh. Histogram có công thức mỗi lượt gần giống nhau, nên static hợp lý để bắt đầu. Tuy nhiên, dữ liệu lệch có thể tạo tranh chấp kể cả khi số lượt lặp bằng nhau. Mapping không chỉ là chọn số luồng lớn nhất; còn phải quan sát số luồng thực tế và hiệu năng.</p>
+<h3 id="bai-9-muc-6">9.6. Đặt bốn quyết định cạnh nhau</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quyết định</th>
+<th>Câu hỏi tự đặt</th>
+<th>Áp dụng vào Histogram</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>Chia cái gì?</td>
+<td>Chia các lượt xử lý theo chỉ số đầu vào.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Phần nào cần phối hợp?</td>
+<td>Cộng đúng các đóng góp vào cùng bin: Atomic hoặc Local + Merge.</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Gom việc nhỏ thế nào?</td>
+<td>Mỗi luồng xử lý nhiều lượt lặp, không tạo luồng mới cho từng byte.</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Ai thực hiện nhóm việc?</td>
+<td>Lịch static, số luồng phù hợp máy, kiểm tra số thực tế.</td>
+</tr>
+</tbody>
+</table></div>
+<p>PCAM giúp giải thích vì sao code hiện tại hợp lý, không phải gán bốn chữ cho bốn dòng bất kỳ. Một quyết định thiết kế có thể ảnh hưởng nhiều giai đoạn, và có thể phải quay lại điều chỉnh sau khi đo.</p>
+<h3 id="bai-9-muc-7">Chốt bài và tự kiểm tra</h3>
+<p><strong>Thử làm:</strong> Với <code>[0,0,70,255,20,90]</code>, B=4, dùng hai luồng, hãy mô tả P, C, A, M cho bản Atomic và chỉ ra điều thay đổi nếu dùng Local + Merge.</p>
+<details class="answer"><summary>Xem lời giải</summary><p><strong>Lời giải:</strong> P chia thành sáu lượt; A gom các lượt 0–2 và 3–5 thành hai nhóm; M giao mỗi nhóm cho một luồng. C với Atomic là đồng bộ mỗi lần tăng vào bảng chung; với Local là đếm riêng rồi cộng hai bảng <code>[2,1,0,0]</code> và <code>[1,1,0,1]</code> thành <code>[3,2,0,1]</code>. Cách chia cụ thể chỉ minh họa. P/A/M có thể giữ nguyên dù đổi cách kết hợp kết quả.</p></details>
+<div class="chapter-end"><button class="done" data-done="9">Đánh dấu đã học</button></div></article><article class="chapter" id="bai-10" data-index="10"><h1>Bài 10. Tích vô hướng hai vector và Reduction</h1><p><em>Giai đoạn 3 · Bài chung bắt buộc; chưa có source TV3 trong bản khảo sát.</em></p>
+<h3 id="bai-10-muc-1">10.1. Bài toán này là gì?</h3>
+<p>Trong bài này, vector hiểu đơn giản là một dãy số có thứ tự. Cho hai vector cùng độ dài A=[1,2,3,4] và B=[5,6,7,8]. Tích vô hướng là nhân hai phần tử cùng vị trí, sau đó cộng tất cả tích lại. Kết quả là một số, không phải một vector.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:right">Chỉ số</th>
+<th style="text-align:right">A[i]</th>
+<th style="text-align:right">B[i]</th>
+<th style="text-align:right">A[i]×B[i]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">21</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">32</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tổng = 5+12+21+32=70. Công thức tổng quát là tổng A[i]×B[i] với i từ 0 đến N−1. Bài toán xuất hiện trong đại số tuyến tính, đo mức tương đồng, tính toán khoa học. Ở đây mục tiêu là khảo sát cách song song hóa vòng lặp và kết hợp các đóng góp.</p>
+<h3 id="bai-10-muc-2">10.2. Từ tuần tự sang song song</h3>
+<p>Một đoạn C++ <strong>minh họa</strong>, không phải mã TV3:</p>
+<pre><code class="language-cpp">double sum = 0.0;
+for (std::size_t i = 0; i &lt; a.size(); ++i) {
+    sum += a[i] * b[i];
+}
+</code></pre>
+<p>Giả sử đã kiểm tra a và b cùng độ dài. Vòng lặp duyệt từng vị trí, nhân rồi cộng vào biến sum. Các phép nhân độc lập nên chia cho nhiều luồng được. Nhưng nếu chỉ thêm <code>parallel for</code> và cho mọi luồng cùng <code>sum += ...</code> thì xuất hiện vấn đề giống counts[0] ở Histogram: nhiều luồng cùng cập nhật một biến tổng. Với ví dụ trên, tất cả đóng góp đều nhắm vào cùng một nơi.</p>
+<h3 id="bai-10-muc-3">10.3. Reduction: cộng riêng rồi cộng chung</h3>
+<p>Chia bốn phép nhân cho hai luồng. Luồng 0 tính 5+12=17; luồng 1 tính 21+32=53. Mỗi luồng có một biến tổng riêng, ban đầu bằng 0. Khi cả hai hoàn thành, cộng 17+53=70. Ý tưởng giống Local + Merge nhưng chỉ có một bộ đếm tổng thay vì B bin. Trong OpenMP, có chỉ thị giúp diễn đạt thao tác này là reduction.</p>
+<pre><code class="language-cpp">// Minh họa nguyên lý, giả sử n và độ dài đã được kiểm tra.
+double sum = 0.0;
+#pragma omp parallel for reduction(+:sum)
+for (std::int64_t i = 0; i &lt; n; ++i) {
+    sum += a[i] * b[i];
+}
+</code></pre>
+<p><code>reduction(+:sum)</code> yêu cầu OpenMP tạo các bản riêng của biến reduction, khởi tạo với phần tử trung hòa của phép cộng và kết hợp chúng bằng phép cộng khi kết thúc. Giá trị gốc của sum ở đây là 0. Lợi ích là không phải bảo vệ một lần cộng chung tại mọi lượt. Cách runtime tổ chức gộp thực tế có thể khác với mô hình hai luồng minh họa.</p>
+<div class="lab" data-lab="dot"></div>
+<h3 id="bai-10-muc-4">10.4. Điểm cần chú ý về số thực</h3>
+<p>Với số nguyên nhỏ trong ví dụ, 17+53 bằng 70 chính xác. Nhưng nếu dùng kiểu số thực float/double, thứ tự cộng khác nhau có thể tạo sai khác làm tròn. Ví dụ trực quan: số rất lớn cộng số rất nhỏ có thể mất phần nhỏ do độ chính xác hữu hạn. Bản song song gộp các tổng theo thứ tự khác bản Serial. Vì vậy test số thực cần dùng ngưỡng sai số phù hợp (chẳng hạn tiêu chí sai số tuyệt đối kết hợp tương đối, được nhóm chốt), không nhất thiết đòi hai kết quả bit-for-bit giống nhau. Với số nguyên, vẫn phải chú ý tràn số. Không tự khẳng định TV3 đã chọn kiểu dữ liệu hay ngưỡng cụ thể khi chưa thấy mã.</p>
+<h3 id="bai-10-muc-5">10.5. Áp dụng PCAM và liên hệ Histogram</h3>
+<p>P: chia các phép nhân theo chỉ số. C: mọi đóng góp phải được cộng về một tổng; reduction là cách kết hợp. A: gom nhiều phép nhân vào mỗi nhóm việc để giảm chi phí quản lý. M: giao nhóm việc cho các luồng, chọn lịch và số luồng phù hợp. Tương tự Histogram, kiểm tra tính đúng trước khi đo.</p>
+<p>Histogram nhiều bin có thể được xem như bài toán nhiều tổng đếm; Local + Merge là cách cộng từng cột. Dot Product có đúng một tổng. Không trộn hai bài toán thành cùng một chức năng của chương trình.</p>
+<h3 id="bai-10-muc-6">Chốt bài và tự kiểm tra</h3>
+<p><strong>Thử làm:</strong> A=[2,1,3,4], B=[3,5,2,1]. Chia cho hai luồng, tính tích vô hướng. Vì sao viết <code>parallel for</code> không kèm reduction hoặc đồng bộ là không đủ?</p>
+<details class="answer"><summary>Xem lời giải</summary><p><strong>Lời giải:</strong> Tích lần lượt 6,5,6,4. Hai tổng riêng 11 và 10, tổng cuối 21. Nếu sum chung và không bảo vệ, các cập nhật có thể xung đột; reduction kết hợp các tổng riêng.</p></details>
+<div class="chapter-end"><button class="done" data-done="10">Đánh dấu đã học</button></div></article><article class="chapter" id="bai-11" data-index="11"><h1>Bài 11. Benchmark, Speedup, Efficiency và thí nghiệm A</h1><p><em>Giai đoạn 4 · Từ code đúng đến kết luận dựa trên số đo.</em></p>
+<h3 id="bai-11-muc-1">11.1. Hai câu hỏi khác nhau: đúng không và nhanh không?</h3>
+<p>Test hỏi “có đếm đúng không?”. Benchmark hỏi “cần bao lâu để đếm đúng?”. Một bản song song chậm hơn Serial không phải thất bại nếu phép đo hợp lệ: đó là một kết quả khoa học cần giải thích. Ngược lại, một thuật toán rất nhanh nhưng đếm sai không thể đem ra so sánh như giải pháp đúng.</p>
+<p>Vì vậy nhóm phải có cả ba bản Histogram tích hợp, chạy trên cùng input và đối chiếu từng bin, rồi mới chạy thí nghiệm chính. TV3 phụ trách runner chung; TV1 sử dụng runner để chạy thí nghiệm A và đọc kết quả. Chưa có runner/CSV thật trong bản nguồn, không tự đặt lệnh CLI hay số liệu.</p>
+<h3 id="bai-11-muc-2">11.2. Phạm vi đồng hồ: đo công bằng là đo cùng loại công việc</h3>
+<p>Giả sử ta muốn so sánh Serial với Atomic trên một triệu byte. Nếu Serial chỉ đo lúc đếm, còn Atomic đo cả lúc sinh dữ liệu thì hai con số không nói lên thuật toán nào nhanh hơn. Quy trình công bằng theo hướng dẫn dự án:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Trước bấm giờ</th>
+<th>Trong khoảng bấm giờ</th>
+<th>Sau bấm giờ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sinh data một lần, chọn B, seed, phân phối, số luồng; chuẩn bị môi trường.</td>
+<td>Từ trước khởi tạo bộ đếm đến khi Histogram cuối có sẵn. Local phải tính cả khởi tạo bảng riêng và gộp.</td>
+<td>Kiểm tra kết quả, lưu thời gian, thông tin cấu hình, kiểm soát lỗi.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cùng input không chỉ là cùng N; hai mảng có cùng N nhưng phân phối khác có thể tạo mức tranh chấp khác. Dùng chính một mảng trong cặp so sánh. Giữ compiler, mức tối ưu hóa, máy, nguồn điện và điều kiện tải tương đương. Nếu muốn đo cả pipeline thì ghi riêng, không trộn với thời gian thuật toán.</p>
+<h3 id="bai-11-muc-3">11.3. Pilot và Warm-up có ích gì?</h3>
+<p>Pilot là chạy thử một số cấu hình để kiểm tra runner trước khi đo đầy đủ. Nếu N quá nhỏ, thời gian đo có thể bị nhiễu mạnh bởi chi phí đồng hồ, hệ điều hành và tổ chức luồng. Nếu N quá lớn, chạy quá lâu hoặc thiếu bộ nhớ. Pilot giúp chọn ba N hợp lý (nhỏ, vừa, lớn) theo máy thực tế và kiểm tra CSV có ghi đúng trường, kết quả vẫn đúng, số luồng thực tế được ghi nhận.</p>
+<p>Warm-up là các lượt chạy làm quen trước khi lấy số liệu chính thức, giúp giảm ảnh hưởng của khởi động runtime, bộ nhớ hoặc trạng thái ban đầu. Tách các lượt này khỏi các lượt dùng để tính thống kê. Không chọn lại warm-up hay xóa kết quả chỉ vì thời gian đo không đẹp.</p>
+<h3 id="bai-11-muc-4">11.4. Vì sao cần ít nhất năm lần đo?</h3>
+<p>Cùng code, cùng input, thời gian vẫn có thể khác vì tải hệ điều hành, tần số CPU, trạng thái cache và nhiều yếu tố khác. Ví dụ giả định năm lượt: 41,40,95,42,39 ms. Sắp xếp thành 39,40,41,42,95. Median (trung vị) là giá trị giữa, 41 ms. Trung bình là 51,4 ms, bị kéo lên bởi lượt 95. Median giúp đại diện cho mức thời gian điển hình nhưng không thay thế việc xem độ dao động. Min–max = 39–95 ms, khoảng biến thiên 56 ms. Có thể dùng IQR nếu thống nhất quy ước tứ phân vị. Không thể kết luận tại sao lượt 95 chậm chỉ từ danh sách này.</p>
+<h3 id="bai-11-muc-5">11.5. Speedup và Efficiency</h3>
+<p>Nếu Serial mất median 120 ms, bản song song bốn luồng thực tế mất 45 ms, ta tính:</p>
+<p><strong>Speedup Sₚ = T_serial / T_parallel,p = 120/45 ≈ 2,67.</strong></p>
+<p>Bản song song nhanh gấp khoảng 2,67 lần. Nếu song song mất 150 ms thì S=0,8, tức chậm hơn Serial. Speedup 1 nghĩa là bằng nhau.</p>
+<p><strong>Efficiency Eₚ = Sₚ / p = 2,666…/4 ≈ 0,6667 = 66,67%.</strong></p>
+<p>Trong mô hình tăng tốc tuyến tính lý tưởng, bốn luồng nhanh gấp bốn. Hiệu suất ở đây so mức tăng tốc đạt được với mức lý tưởng. Không phải tỷ lệ sử dụng CPU mà Task Manager đo trực tiếp. p nên là số luồng thực tế tương ứng với phép đo; nếu các lượt có số thực tế khác nhau, cần tách nhóm hoặc xử lý theo quy ước đo đã chốt, không gộp tùy tiện. Giá trị vượt 100% có thể xuất hiện, chẳng hạn do thay đổi hành vi cache hoặc điều kiện đo; cần kiểm tra, không tự cắt về 100%.</p>
+<div class="lab" data-lab="speedup"></div>
+<h3 id="bai-11-muc-6">11.6. Ma trận thí nghiệm A của bạn</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Yếu tố</th>
+<th>Kế hoạch theo hướng dẫn TV1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B</td>
+<td>Cố định 256. Cả nhóm vẫn cần khảo sát B thay đổi (nhóm B).</td>
+</tr>
+<tr>
+<td>Phân phối</td>
+<td>Uniform, Skewed.</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Ba kích thước chốt sau pilot; có một mức lớn. Các mốc 10⁶,10⁷,10⁸ là điểm thử, không phải cấu hình đã đo.</td>
+</tr>
+<tr>
+<td>Thuật toán</td>
+<td>Serial, Atomic, Local + Merge.</td>
+</tr>
+<tr>
+<td>Luồng</td>
+<td>1,2,P nếu máy có ít nhất 4 logical processor; nếu chỉ có 2 thì 1,2 và ghi giới hạn. Chốt P sau pilot.</td>
+</tr>
+<tr>
+<td>Lặp</td>
+<td>Warm-up riêng, ít nhất 5 lần hợp lệ cho mỗi cấu hình.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ví dụ nếu có ba mức p, mỗi cặp N/phân phối đo Serial một cấu hình và hai thuật toán song song × ba mức p, tức 7 cấu hình. Có 3×2=6 cặp, tổng 42 cấu hình và ít nhất 210 lượt chính thức nếu dùng cách tổ chức đó; chưa tính warm-up. Đây là phép đếm dự kiến, không phải số lượt đã chạy. Nếu kế hoạch runner khác hoặc số mức p thay đổi, số lượt cũng đổi. Serial chỉ cần làm mốc đúng cặp N/B/phân phối, không nhân bản nó theo p nếu không có lý do phương pháp đo.</p>
+<p>CSV thô cần ghi N, B, phân phối, seed, thuật toán, số luồng yêu cầu/thực tế, lượt lặp, thời gian và đơn vị. Thông tin máy, compiler, phiên bản mã và cấu hình build phải được lưu để tái lập. Không sửa tay thời gian hoặc thay số đo bằng số đẹp. Nếu chạy lại vì lỗi, ghi nguyên nhân và phân biệt lượt chạy.</p>
+<h3 id="bai-11-muc-7">11.7. Cách đọc số liệu thay vì đoán trước kết quả</h3>
+<p>Bảng dưới đây là <strong>số liệu giả định để học</strong> cho một N, B=256, p=4, không phải thực nghiệm nhóm.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phân phối</th>
+<th style="text-align:right">Serial median (ms)</th>
+<th style="text-align:right">Atomic median (ms)</th>
+<th style="text-align:right">Local median (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uniform</td>
+<td style="text-align:right">120</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">40</td>
+</tr>
+<tr>
+<td>Skewed</td>
+<td style="text-align:right">120</td>
+<td style="text-align:right">180</td>
+<td style="text-align:right">45</td>
+</tr>
+</tbody>
+</table></div>
+<p>Uniform: Atomic S=2, E=50%; Local S=3, E=75%. Skewed: Atomic S≈0,67, E≈16,67%; Local S≈2,67, E≈66,67%. Ta có thể nói trực tiếp từ bảng rằng Atomic chậm hơn trên Skewed trong ví dụ này. Một giả thuyết hợp lý là bin nóng làm tăng tranh chấp; nhưng để khẳng định nguyên nhân chắc chắn cần bằng chứng thêm, vì các yếu tố khác cũng ảnh hưởng.</p>
+<p>Khi đọc biểu đồ, hãy kiểm tra đang so cùng N, B, phân phối và đơn vị. Nếu tăng luồng từ 4 lên 8 mà thời gian gần như không giảm, có thể chi phí đồng bộ/bộ nhớ giới hạn mức tăng tốc; chưa đủ để quy toàn bộ nguyên nhân cho một yếu tố. Nếu hai median gần nhau nhưng min–max chênh nhiều, nên nói thêm về độ ổn định. Không dùng kết quả một cấu hình để kết luận thuật toán luôn tốt nhất.</p>
+<h3 id="bai-11-muc-8">Chốt bài và tự kiểm tra</h3>
+<p><strong>Thử tính:</strong> Serial median 100 ms, Atomic hai luồng thực tế 80 ms, Local hai luồng thực tế 60 ms. Tính S và E của cả hai. Có thể kết luận Local luôn nhanh hơn Atomic không?</p>
+<details class="answer"><summary>Xem lời giải</summary><p><strong>Lời giải:</strong> Atomic S=1,25, E=62,5%; Local S≈1,667, E≈83,33%. Local nhanh hơn trong cấu hình đang xét, chưa thể kết luận mọi cấu hình. Cần thêm N, B, phân phối, p, số lượt, độ phân tán và thông tin môi trường.</p></details>
+<div class="chapter-end"><button class="done" data-done="11">Đánh dấu đã học</button></div></article><article class="chapter" id="bai-12" data-index="12"><h1>Bài 12. Tích hợp, hoàn thành dự án và chuẩn bị bảo vệ</h1><p><em>Giai đoạn 4 · Nối các kiến thức với những công việc còn lại.</em></p>
+<h3 id="bai-12-muc-1">12.1. Bạn đang ở đâu?</h3>
+<p>Bản nguồn được gửi có API, Serial, Atomic, generator, test và CMake. Tài liệu ghi đã build Release và CTest đạt 1/1 trên Windows; chưa thấy phần triển khai Local, Dot Product, runner hoặc số liệu thật trong snapshot. Đừng nói “nhóm đã hoàn thành” chỉ vì test TV1 đạt. Cũng không được kết luận hai thành viên chưa làm gì: có thể họ đã làm ở workspace khác.</p>
+<p>Hãy hình dung cả nhóm đang ghép các bộ phận. TV1 tạo hai cách tính Histogram và dữ liệu chuẩn; TV2 thêm cách đếm riêng; TV3 tạo chương trình gọi cả ba để đo, đồng thời triển khai Dot Product. Mọi người cần thống nhất API để chương trình gọi đúng. Bài Dot Product có luồng thực hiện và kiểm thử riêng, nhưng cùng dùng nguyên tắc đo hiệu năng.</p>
+<h3 id="bai-12-muc-2">12.2. Quy trình hoàn thành và vì sao phải theo thứ tự</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mốc</th>
+<th>Công việc của TV1</th>
+<th>Dấu hiệu đủ để chuyển bước</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Repo chung và giao diện</td>
+<td>Xác nhận repo, đưa mã/test thật vào, chốt kiểu input, B, mapping, output, dữ liệu rỗng và lỗi tham số.</td>
+<td>TV2/TV3 dùng đúng giao diện, commit có ý nghĩa.</td>
+</tr>
+<tr>
+<td>2. Tích hợp và test</td>
+<td>Thêm bản Local vào build/test, so từng bin của ba bản trên cùng dữ liệu; review chéo.</td>
+<td>Test chung qua, Dot Product có test riêng.</td>
+</tr>
+<tr>
+<td>3. Pilot</td>
+<td>Cùng TV3 kiểm tra runner, phạm vi đồng hồ, p thực tế, output và CSV.</td>
+<td>Có cấu hình chạy lại được trên máy đo; chốt N và p.</td>
+</tr>
+<tr>
+<td>4. Đo chính thức</td>
+<td>Chạy thí nghiệm A, giữ CSV gốc và thông tin môi trường.</td>
+<td>Đủ cấu hình và lượt đo hợp lệ, kết quả đúng.</td>
+</tr>
+<tr>
+<td>5. Phân tích</td>
+<td>Tính median, độ phân tán, S, E; đọc biểu đồ và giải thích có căn cứ.</td>
+<td>Thành viên khác tính lại được từ dữ liệu thô.</td>
+</tr>
+<tr>
+<td>6. Báo cáo, slide, hồ sơ</td>
+<td>Viết phần PCAM, Serial, Atomic, generator, test, kết quả A; cập nhật AI_USAGE, CONTRIBUTIONS và README.</td>
+<td>Nội dung khớp source/CSV, đồng đội tái lập được.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chốt API trước vì các hàm cần tương thích. Test trước vì thời gian của thuật toán sai không phải căn cứ so sánh. Pilot trước vì cần kiểm tra chất lượng phép đo. Chỉ sau khi đo mới kết luận hiệu năng. Commit phản ánh công việc thực, không tạo lịch sử giả. Khi đóng gói, không đưa các thư mục build/toolchain lớn vào repo nếu nhóm không yêu cầu.</p>
+<h3 id="bai-12-muc-3">12.3. Tự kể lại dự án trong khoảng hai phút</h3>
+<p>Đây là mẫu lời giải thích, không phải văn bản học thuộc:</p>
+<blockquote>
+<p>Nhóm em nghiên cứu cách song song hóa hai bài toán, trong đó Histogram là chủ đề riêng. Mỗi phần tử đầu vào là một byte từ 0 đến 255. Khi chọn B bin, em xác định bin của mỗi phần tử bằng phép chia nguyên x nhân B chia 256, rồi tăng bộ đếm tương ứng. Em làm bản tuần tự trước để có cách giải dễ kiểm tra và làm mốc so sánh. Sau đó em dùng OpenMP chia các lượt lặp cho nhiều luồng. Các luồng có thể đọc và tính bin độc lập, nhưng nếu cùng cập nhật một bin thì có nguy cơ mất lần tăng. Vì vậy em dùng Atomic đúng ở câu cập nhật bộ đếm. Phương án của thành viên 2 tránh phần tranh chấp đó bằng bảng đếm riêng rồi gộp. Em còn viết bộ sinh dữ liệu đều và lệch để khảo sát ảnh hưởng của việc nhiều cập nhật tập trung vào một bin. Em kiểm thử bằng đáp án tính tay, trường hợp biên và so từng bin với bản tuần tự. Khi đã tích hợp và có runner, nhóm sẽ đo trên cùng input, rồi đánh giá thời gian, speedup và efficiency.</p>
+</blockquote>
+<p>Nếu đã có số liệu thật trong phiên bản mới, thay câu cuối bằng kết quả đã xác minh, nêu rõ điều kiện đo. Không thêm những lời khẳng định chưa có chứng cứ.</p>
+<h3 id="bai-12-muc-4">12.4. Các câu hỏi bảo vệ trọng tâm (tự trả lời trước)</h3>
+<p><strong>Hỏi 1: Vì sao chia cho 256?</strong> Vì byte có 256 giá trị từ 0 đến 255. Nếu chia 255 thì x=255 cho bin B, vượt miền 0 đến B−1. Công thức trong hai bản nằm ở vòng lặp của <code>histogram_serial.cpp</code> và <code>histogram_atomic.cpp</code>.</p>
+<p><strong>Hỏi 2: Bản Serial có vai trò gì ngoài làm chậm hơn?</strong> Là cách giải đơn giản, dùng làm mốc tham chiếu tính đúng trên dữ liệu lớn và mốc thời gian. Bản Serial có thể nhanh hơn bản song song ở một số cấu hình.</p>
+<p><strong>Hỏi 3: Nếu bỏ Atomic thì sao?</strong> Nhiều luồng có thể cùng cập nhật một ô counts, tạo data race. Kết quả không được bảo đảm. Có thể minh họa hai luồng đọc 0, cùng tính 1 và ghi 1 thay vì tăng lên 2.</p>
+<p><strong>Hỏi 4: Vì sao không dùng Atomic cho mọi lệnh?</strong> Dữ liệu đầu vào chỉ đọc và biến bin là cục bộ, không có ghi cạnh tranh; chỉ bảo vệ phép tăng vào bộ đếm chung. Bảo vệ vùng lớn có thể hạn chế phần tính toán độc lập.</p>
+<p><strong>Hỏi 5: Uniform và Skewed khác thế nào?</strong> Uniform sinh đều theo xác suất; Skewed ép floor(0,9N) số 0 rồi sinh phần còn lại và xáo trộn. Skewed tạo bin nóng, có thể ảnh hưởng Atomic; cần đo để kết luận.</p>
+<p><strong>Hỏi 6: Tại sao test 1/1 mà lại có nhiều tình huống?</strong> CMake đăng ký một ca CTest <code>histogram_correctness</code> chạy chương trình <code>test_histogram</code>. Trong main có nhiều nhóm test; 1/1 đếm ca đăng ký, không đếm từng phép so sánh.</p>
+<p><strong>Hỏi 7: PCAM của em áp dụng thế nào?</strong> Chia theo lượt xử lý byte; xác định cách phối hợp các đóng góp vào bin; gom nhiều lượt thành nhóm việc; giao cho luồng bằng lịch static. Không nhầm Agglomeration với Merge.</p>
+<p><strong>Hỏi 8: Local + Merge có chắc nhanh hơn không?</strong> Không. Nó giảm tranh chấp cùng bộ đếm khi quét nhưng cần thêm bảng riêng và bước gộp. Hiệu quả phụ thuộc N, B, p, phân phối và máy.</p>
+<p><strong>Hỏi 9: Em đã chứng minh Atomic nhanh hơn Serial chưa?</strong> Nếu chưa đo: “Em đã kiểm tra tính đúng đắn trên các ca hiện có. Chưa thể kết luận hiệu năng trước khi có kết quả benchmark chung. Em sẽ so sánh trên cùng dữ liệu, nhiều lượt đo và ghi số luồng thực tế.”</p>
+<p><strong>Hỏi 10: Vì sao phải dùng median và efficiency?</strong> Median đại diện cho thời gian điển hình ít nhạy với lượt bất thường; efficiency so tốc độ đạt được với mức lý tưởng theo p. Cần thêm độ phân tán, không dùng chúng thay cho dữ liệu thô.</p>
+<h3 id="bai-12-muc-5">12.5. Bài luyện tổng hợp</h3>
+<p>Cho dữ liệu <code>[0,63,64,127,128,255,5,200]</code>, B=4, hai luồng. Hãy: (1) tính Histogram tuần tự; (2) chia việc theo chỉ số; (3) tìm hai phần tử thuộc cùng bin nhưng do hai luồng xử lý; (4) tính hai bảng riêng và gộp; (5) trình bày PCAM; (6) nếu Serial 80 ms, Local 50 ms với hai luồng thực tế, tính speedup, efficiency. Sau đó chỉ ra các tệp code cần mở nếu được hỏi về API, Atomic và bộ test.</p>
+<details class="answer"><summary>Xem lời giải</summary><p><strong>Lời giải:</strong> Serial <code>[3,2,1,2]</code>. Chia <code>[0,63,64,127]</code> và <code>[128,255,5,200]</code>; 0 và 5 cùng bin 0 nhưng khác luồng. Bảng riêng <code>[2,2,0,0]</code> và <code>[1,0,1,2]</code>, gộp đúng. P chia các lượt, C cộng các đóng góp vào cùng bin, A gom thành khối, M giao khối cho hai luồng. Speedup=1,6; efficiency=80% (số liệu giả định). Mở <code>include/histogram.hpp</code>, <code>src/histogram_atomic.cpp</code> và <code>tests/test_histogram.cpp</code>.</p></details>
+<h3 id="bai-12-muc-6">12.6. Tự đánh giá đã hiểu đến đâu</h3>
+<p>Bạn nắm được nền tảng khi có thể tự tính Histogram mà không xem code, giải thích hai luồng làm mất lần tăng, vẽ hai bảng Local và gộp. Bạn nắm được phần TV1 khi chỉ ra đúng file, giải thích vòng lặp Atomic, generator và một ca test biên. Bạn sẵn sàng cho thực nghiệm khi hiểu phạm vi đo, cách chọn cấu hình và tự tính S/E từ median. Hãy quay lại bài tương ứng nếu còn vướng, thay vì học thuộc lời mẫu.</p>
+<hr/>
+<div class="chapter-end"><button class="done" data-done="12">Đánh dấu đã học</button></div></article><article class="chapter" id="bai-13" data-index="13"><h1>Nguồn đối chiếu và ghi chú sử dụng</h1><ul>
+<li>Bản nguồn <code>BTL_MI4364_Histogram(1).zip</code>: <code>include/histogram.hpp</code>, <code>src/histogram_serial.cpp</code>, <code>src/histogram_atomic.cpp</code>, <code>src/generate_data.cpp</code>, <code>tests/test_histogram.cpp</code>, <code>CMakeLists.txt</code>, <code>docs/pcam_histogram.md</code>, <code>docs/HUONG_DAN_HOAN_THANH_TV1.md</code>, <code>README.md</code>, <code>CONTEXT.md</code>.</li>
+<li>Website <code>MI4364_Offline_Learning(2).zip</code>: <code>data/source-snapshot.js</code>, <code>SOURCE_MAPPING.md</code>, <code>QA_REPORT_GD2.md</code>, <code>ROADMAP.md</code>. Sáu hash nguồn trùng bản dự án. Báo cáo QA của website cũ mô tả kiểm thử mô phỏng và ví dụ Local, không phải benchmark thật hay triển khai TV2.</li>
+<li>Phân công và yêu cầu bài chung căn cứ thông tin người học đã cung cấp từ lần đối chiếu đề gốc; <code>CONTEXT.md</code> cũ chưa phản ánh đúng vai trò bắt buộc của Dot Product. Cần kiểm tra lại khi có đề gốc/phiên bản mới.</li>
+<li>Nội dung giảng giải, ví dụ nhỏ và số liệu giả định được biên soạn cho việc học. Các đoạn ghi nguyên văn/trích nguồn giữ nguyên nội dung mã được dẫn; không sửa các file dự án. Mốc tiến độ chỉ phản ánh phiên bản khảo sát.</li>
+</ul>
+</article><footer><button id="prev">← Bài trước</button><span id="pageNum"></span><button id="next">Bài sau →</button></footer></main></div><noscript><p>JavaScript đang tắt. Toàn bộ bài vẫn đọc được; mục lục, mô phỏng và lưu tiến độ cần JavaScript.</p></noscript><script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));const pages=$$('.chapter');const key='mi4364-bai-giang-v1';let state={done:[],dark:false,last:0};let storageOK=true;
+try{const x=JSON.parse(localStorage.getItem(key)||'null');if(x&&Array.isArray(x.done))state={done:x.done.filter(n=>Number.isInteger(n)&&n>=1&&n<=12),dark:!!x.dark,last:Number.isInteger(x.last)&&x.last>=0&&x.last<pages.length?x.last:0}}catch(e){storageOK=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){storageOK=false}$('#notice').textContent=storageOK?'Tiến độ lưu cục bộ trên trình duyệt.':'Trình duyệt không cho lưu tiến độ; vẫn đọc được toàn bộ bài.'}
+let current=0;function update(){const done=new Set(state.done);$('#progressText').textContent=`Đã học ${done.size}/12 bài`;$('#progressBar').style.width=`${done.size/12*100}%`;$$('.nav-link').forEach(a=>{const n=+a.dataset.page;a.classList.toggle('active',n===current);a.querySelector('.mark').textContent=done.has(n)?'✓':'';if(n===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$$('[data-done]').forEach(b=>{const on=done.has(+b.dataset.done);b.classList.toggle('checked',on);b.textContent=on?'✓ Đã học · Bỏ đánh dấu':'Đánh dấu đã học';b.setAttribute('aria-pressed',on)});$('#prev').disabled=current===0;$('#next').disabled=current===pages.length-1;$('#pageNum').textContent=current>=1&&current<=12?`Bài ${current}/12`:current===0?'Giới thiệu':'Nguồn đối chiếu';document.body.classList.toggle('dark',state.dark);$('#theme').textContent=state.dark?'Giao diện sáng':'Giao diện tối';}
+function show(n,scroll=true){if(!Number.isInteger(n)||n<0||n>=pages.length)n=0;current=n;pages.forEach((p,i)=>p.hidden=i!==n);state.last=n;update();save();$('#sidebar').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');if(scroll)window.scrollTo(0,0)}
+function hashPage(){const m=location.hash.match(/^#bai-(\d+)$/);return m?+m[1]:null}function go(n){location.hash='bai-'+n;if(current===n)show(n)}
+window.addEventListener('hashchange',()=>show(hashPage()??0));$('#prev').onclick=()=>go(current-1);$('#next').onclick=()=>go(current+1);$('#theme').onclick=()=>{state.dark=!state.dark;update();save()};$('#menu').onclick=()=>{$('#sidebar').classList.toggle('open');$('#menu').setAttribute('aria-expanded',$('#sidebar').classList.contains('open'))};$$('[data-done]').forEach(b=>b.onclick=()=>{const n=+b.dataset.done;state.done=state.done.includes(n)?state.done.filter(x=>x!==n):[...state.done,n];update();save()});$('#print').onclick=()=>{const d=$$('details').filter(x=>!x.open);d.forEach(x=>x.open=true);window.print();d.forEach(x=>x.open=false)};
+const sample=[0,20,70,200,5,90,140,255], bin=(x,B)=>Math.floor(x*B/256), hist=(arr,B)=>{const h=Array(B).fill(0);arr.forEach(x=>h[bin(x,B)]++);return h}, fmt=a=>'['+a.join(', ')+']';
+function bars(h){const max=Math.max(1,...h);return `<div class="bars" role="img" aria-label="${fmt(h)}">${h.map((v,i)=>`<div class="bar-col"><strong>${v}</strong><div class="bar-track"><div class="bar-fill" style="height:${100*v/max}%"></div></div><span>Bin ${i}</span></div>`).join('')}</div>`}
+function shell(el,title,desc,controls){el.innerHTML=`<h4>${title}</h4><p>${desc}</p><div class="controls">${controls}</div><div class="output" aria-live="polite"></div>`;return $('.output',el)}
+function stepButtons(){return '<button data-reset>Đặt lại</button><button data-back>← Trước</button><button data-forward>Tiếp →</button>'}
+function stepper(el,max,draw){let k=0;const back=$('[data-back]',el),forward=$('[data-forward]',el);const render=()=>{draw(k);back.disabled=k===0;forward.disabled=k===max};$('[data-reset]',el).onclick=()=>{k=0;render()};back.onclick=()=>{k=Math.max(0,k-1);render()};forward.onclick=()=>{k=Math.min(max,k+1);render()};render();return ()=>{k=0;render()}}
+const labs={
+histogram(el){let B=4;const out=shell(el,'Thử đếm từng phần tử','Đổi số bin và xem bảng đếm sau từng lượt. Dữ liệu cố định của bài 1.', '<label>B <select data-b><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>'+stepButtons());const reset=stepper(el,sample.length,k=>{const h=hist(sample.slice(0,k),B);out.innerHTML=`<div class="cells">${sample.map((x,i)=>`<span class="cell ${i===k-1?'active':i<k?'past':''}">${x}</span>`).join('')}</div><p>${k?`Bước ${k}/8: ${sample[k-1]} × ${B} / 256 → bin ${bin(sample[k-1],B)}. Tăng bin này.`:'Chưa xét phần tử nào.'}</p><strong>counts = ${fmt(h)}</strong>${bars(h)}<small>Tổng ${h.reduce((a,b)=>a+b,0)} / 8</small>`});$('[data-b]',el).onchange=e=>{B=+e.target.value;reset()}},
+partition(el){const out=shell(el,'Thử chia lượt lặp','Mô hình chia khối gần đều, không cam kết chính xác lịch thực tế của OpenMP.','<label>N <input type="number" min="0" max="40" value="8" data-n></label><label>Luồng <input type="number" min="1" max="8" value="2" data-t></label>');const draw=()=>{const N=+$('[data-n]',el).value,T=+$('[data-t]',el).value;if(!Number.isInteger(N)||N<0||N>40||!Number.isInteger(T)||T<1||T>8||!$('[data-n]',el).value){out.textContent='Nhập N nguyên 0–40 và số luồng nguyên 1–8.';return}let pos=0;out.innerHTML=Array.from({length:T},(_,i)=>{let len=Math.floor(N/T)+(i<N%T?1:0),ids=Array.from({length:len},()=>pos++);return `<p><strong>Luồng ${i}:</strong> ${len?fmt(ids):'Không có lượt lặp'} (${len} lượt)</p>`}).join('')+`<strong>Tổng ${pos} / ${N} chỉ số.</strong>`};$$('input',el).forEach(x=>x.oninput=draw);draw()},
+race(el){let atomic=false;const out=shell(el,'Theo dõi hai lần tăng cùng bin','Chọn có/không Atomic rồi chuyển từng bước. Mô hình không Atomic minh họa lost update, không mô phỏng đầy đủ hành vi C++.', '<label>Chế độ <select data-mode><option value="race">Không Atomic</option><option value="atomic">Atomic</option></select></label>'+stepButtons());let k=0;const race=[['Chưa làm','Chưa làm',0],['Đọc 0','Chưa làm',0],['Giữ 0','Đọc 0',0],['Tính 1','Giữ 0',0],['Giữ 1','Tính 1',0],['Ghi 1','Giữ 1',1],['Xong','Ghi 1',1]], safe=[['Chưa làm','Chưa làm',0],['Atomic: tăng 0 → 1','Chưa cập nhật',1],['Xong','Atomic: tăng 1 → 2',2]];const draw=()=>{const seq=atomic?safe:race,s=seq[k];out.innerHTML=`<div class="two"><div class="thread"><strong>Luồng 0</strong><p>${s[0]}</p></div><div class="thread"><strong>Luồng 1</strong><p>${s[1]}</p></div></div><p><strong>counts[0] = ${s[2]}</strong> · Bước ${k}/${seq.length-1}</p>${k===seq.length-1?`<strong>${atomic?'Kết quả đúng: 2.':'Mất một lần tăng: mô hình ra 1 thay vì 2.'}</strong>`:''}`;$('[data-back]',el).disabled=k===0;$('[data-forward]',el).disabled=k===seq.length-1};$('[data-mode]',el).onchange=e=>{atomic=e.target.value==='atomic';k=0;draw()};$('[data-reset]',el).onclick=()=>{k=0;draw()};$('[data-back]',el).onclick=()=>{k=Math.max(0,k-1);draw()};$('[data-forward]',el).onclick=()=>{k=Math.min((atomic?safe:race).length-1,k+1);draw()};draw()},
+local(el){const out=shell(el,'Đếm riêng rồi gộp','Mỗi pha gộp cộng một bảng riêng vào bảng chung.',''+stepButtons());const rows=[hist(sample.slice(0,4),4),hist(sample.slice(4),4)];stepper(el,3,k=>{let h=[0,0,0,0];if(k>=2)h=h.map((v,i)=>v+rows[0][i]);if(k>=3)h=h.map((v,i)=>v+rows[1][i]);out.innerHTML=`<div class="two"><div class="thread">Luồng 0 · [0,20,70,200]<p>${fmt(k?rows[0]:[0,0,0,0])}</p></div><div class="thread">Luồng 1 · [5,90,140,255]<p>${fmt(k?rows[1]:[0,0,0,0])}</p></div></div><p>${['Khởi tạo các bảng.','Quét xong, mỗi luồng có bảng riêng; global vẫn bằng 0.','Gộp bảng luồng 0.','Gộp bảng luồng 1; hoàn thành.'][k]}</p><strong>Global = ${fmt(h)}</strong>${bars(h)}`})},
+distribution(el){const out=shell(el,'Uniform và Skewed','Mẫu minh họa cố định N=20, B=4. Không phải đầu ra của generator C++ hay số đo hiệu năng.','<label>Phân phối <select data-dist><option>Uniform</option><option>Skewed</option></select></label>');const u=[0,13,35,50,60,65,76,90,110,120,130,145,160,170,190,200,210,225,240,255],s=[0,0,0,0,70,0,0,0,0,0,0,0,0,0,200,0,0,0,0,0];const draw=()=>{let a=$('[data-dist]',el).value==='Uniform'?u:s;out.innerHTML=`<div class="cells">${a.map(x=>`<span class="cell">${x}</span>`).join('')}</div><p>Số 0: ${a.filter(x=>x===0).length}/20; Histogram: ${fmt(hist(a,4))}</p>${bars(hist(a,4))}`};$('[data-dist]',el).onchange=draw;draw()},
+dot(el){const out=shell(el,'Reduction từng bước','Mô hình hai luồng: nhân cùng vị trí, cộng riêng rồi cộng chung.',stepButtons());stepper(el,3,k=>{out.innerHTML=`<div class="two"><div class="thread">Luồng 0<p>1×5 + 2×6 = ${k>=1?17:'?'}</p></div><div class="thread">Luồng 1<p>3×7 + 4×8 = ${k>=2?53:'?'}</p></div></div><p><strong>${k===3?'Tổng cuối = 17 + 53 = 70':'Chưa gộp tổng cuối'}</strong></p>`})},
+speedup(el){const out=shell(el,'Tự tính hiệu năng','Thay các median giả định và số luồng thực tế. Số liệu này không phải benchmark nhóm.','<label>Serial ms <input data-s type="number" min="0.001" step="any" value="120"></label><label>Parallel ms <input data-p type="number" min="0.001" step="any" value="45"></label><label>Luồng <input data-t type="number" min="1" step="1" value="4"></label>');const draw=()=>{const a=+$('[data-s]',el).value,b=+$('[data-p]',el).value,t=+$('[data-t]',el).value;if(!Number.isFinite(a)||!Number.isFinite(b)||a<=0||b<=0||!Number.isInteger(t)||t<1){out.textContent='Nhập thời gian dương, số luồng nguyên dương.';return}const sp=a/b,e=sp/t*100;if(!Number.isFinite(sp)||!Number.isFinite(e)){out.textContent='Giá trị quá lớn.';return}out.innerHTML=`<p><strong>Speedup = ${sp.toFixed(3)}×</strong></p><p><strong>Efficiency = ${e.toFixed(2)}%</strong></p><p>${sp<1?'Bản song song chậm hơn Serial.':sp===1?'Hai bản có thời gian bằng nhau.':'Bản song song nhanh hơn Serial.'} Efficiency so với mức tăng tốc tuyến tính, không phải % sử dụng CPU.</p>`};$$('input',el).forEach(x=>x.oninput=draw);draw()}}
+$$('[data-lab]').forEach(el=>{const f=labs[el.dataset.lab];if(f)f(el)});show(hashPage()??state.last,false);
+})();
+</script></body></html>

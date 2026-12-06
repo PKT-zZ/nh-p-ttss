@@ -1,0 +1,231 @@
+.parallel-layout {
+  display: grid;
+  grid-template-columns: minmax(13.5rem, 0.68fr) minmax(0, 1.9fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.parallel-sections,
+.parallel-settings,
+.parallel-output,
+.parallel-chunk {
+  display: grid;
+  gap: .8rem;
+  min-width: 0;
+}
+
+.parallel-card {
+  padding: clamp(1rem, 2.6vw, 1.6rem);
+}
+
+.parallel-settings {
+  gap: .55rem;
+}
+
+.parallel-settings h2 {
+  margin-block-end: .3rem;
+}
+
+.parallel-settings label {
+  color: var(--muted);
+  font-size: .87rem;
+  font-weight: 650;
+}
+
+.parallel-settings input,
+.parallel-settings select,
+.parallel-settings textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background-color: var(--surface-alt);
+  padding: .5rem .65rem;
+}
+
+.parallel-settings select {
+  padding-inline-end: 2.1rem;
+}
+
+.parallel-settings textarea {
+  font-family: Consolas, monospace;
+}
+
+.parallel-settings small,
+.assignment-row small {
+  color: var(--muted);
+  font-size: .81rem;
+}
+
+.parallel-settings [aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.parallel-settings .button {
+  margin-block-start: .3rem;
+}
+
+.parallel-heading,
+.parallel-bin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.parallel-heading {
+  justify-content: space-between;
+}
+
+.parallel-error {
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.parallel-lab .is-error {
+  color: var(--danger);
+}
+
+.parallel-lab .is-success {
+  color: var(--success);
+  font-weight: 650;
+}
+
+.assignment-list {
+  display: grid;
+  gap: .45rem;
+  max-height: 26rem;
+  overflow: auto;
+}
+
+.assignment-row {
+  display: grid;
+  grid-template-columns: minmax(6rem, .25fr) minmax(0, 1fr);
+  gap: .4rem .7rem;
+  align-items: start;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-alt);
+}
+
+.assignment-row small {
+  display: block;
+}
+
+.assignment-cells,
+.comparison-events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.assignment-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .24rem;
+}
+
+.assignment-cells li {
+  padding: .05rem .42rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: .83rem/1.6 Consolas, monospace;
+}
+
+.assignment-cells .is-counted {
+  color: var(--muted);
+}
+
+.assignment-cells .is-current,
+.comparison-counts .is-current {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.parallel-step {
+  font-weight: 650;
+}
+
+.comparison-events {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .45rem;
+}
+
+.comparison-events li {
+  display: grid;
+  gap: .15rem;
+  min-width: 0;
+  padding: .55rem .68rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-alt);
+  font-size: .85rem;
+}
+
+.comparison-alert {
+  padding: .65rem .78rem;
+  border-radius: 8px;
+  color: var(--amber);
+  background: var(--amber-soft);
+  font-size: .9rem;
+}
+
+.parallel-bin-controls {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.parallel-bin-controls .button {
+  padding: .25rem .65rem;
+  min-height: 34px;
+}
+
+.comparison-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.comparison-counts {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison-counts th,
+.comparison-counts td {
+  padding: .52rem .72rem;
+  white-space: nowrap;
+  border-block-end: 1px solid var(--line);
+}
+
+.comparison-counts tr > :first-child {
+  text-align: start;
+}
+
+.comparison-counts thead {
+  background: var(--surface-alt);
+}
+
+.comparison-counts tbody tr:last-child > * {
+  border-block-end: 0;
+}
+
+.comparison-counts th small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+@media (max-width: 900px) {
+  .parallel-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 430px) {
+  .assignment-row { grid-template-columns: 1fr; }
+}
