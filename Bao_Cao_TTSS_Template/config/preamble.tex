@@ -125,7 +125,7 @@
   \par\Needspace{6\baselineskip}\section*{#1}%
   \phantomsection\addcontentsline{toc}{section}{#1}}
 \newcommand{\ReportAppendix}[1]{%
-  \par\Needspace{6\baselineskip}\refstepcounter{section}%
+  \clearpage\refstepcounter{section}%
   \section*{Phụ lục \thesection. #1}%
   \addcontentsline{toc}{reportappendix}{\protect\numberline{Phụ lục \thesection}#1}}
 \newcommand{\ChapterRef}[1]{Chương~\ref{#1}}
