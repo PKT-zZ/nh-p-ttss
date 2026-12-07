@@ -276,6 +276,14 @@ Khảo sát ảnh hưởng của số bin đến hiệu năng histogram.
 
 Tổng cộng: **18 cấu hình, ít nhất 90 lượt đo.**
 
+Sau khi runner đã được nghiệm thu, TV2 phối hợp với nhóm chốt máy đo, commit, mức N lớn, P, seed, warm-up và phạm vi đo. Khi chạy B, dùng baseline Serial tương ứng với từng số bin và phân phối, đồng thời kiểm tra kết quả và số luồng thực tế của Atomic và Local.
+
+TV2 bàn giao dữ liệu thô, bảng tổng hợp, thông tin môi trường và lệnh chạy. Bảng cần có median, min–max hoặc IQR, Speedup và Efficiency. Khi tổng hợp biểu đồ Histogram A/B, đối chiếu ít nhất một điểm trên biểu đồ với dữ liệu thô hoặc bảng tổng hợp. Có thể dùng lại số liệu cấu hình trùng với A nếu commit, máy đo, dữ liệu đầu vào, seed, số luồng thực tế và phạm vi đo giống nhau; ghi rõ nguồn số liệu được dùng lại.
+
+**Lưu ý build trên Windows:** `scripts/build.ps1` có thể gặp xung đột nếu thư mục được chọn đã chứa cache của một CMake generator khác. Khi đổi generator, chỉ định `-BuildDir` là một thư mục build mới. TV2 có thể sửa góc cạnh này của script nếu nhóm muốn tự xử lý tình huống đó.
+
+**Tùy chọn:** Bản Padded đã được căn chỉnh 64 byte và có kiểm thử bố trí bộ nhớ. Có thể đo thêm ảnh hưởng của padding và false sharing sau khi hoàn thành các thí nghiệm bắt buộc.
+
 ### Thí nghiệm C – TV3
 
 So sánh tích vô hướng tuần tự và tích vô hướng song song sử dụng OpenMP reduction.
