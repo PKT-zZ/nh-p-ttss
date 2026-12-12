@@ -1,46 +1,51 @@
 # MI4364 — Công việc còn lại ngoài viết báo cáo
 
-Đối chiếu ngày 10/12/2026 với [mã nguồn tại `6878636`](https://github.com/PKT-zZ/parallel_computing-histogram/commit/68786364ec67b647285df6b89b6e06e54723ce52). Đánh dấu từng mục sau khi người phụ trách lưu file hoặc liên kết PR làm minh chứng.
+Cập nhật theo lượt kiểm định ngày 12/12/2026 trên [main tại `6878636`](https://github.com/PKT-zZ/parallel_computing-histogram/commit/68786364ec67b647285df6b89b6e06e54723ce52). Đánh dấu từng mục khi đã lưu tệp hoặc liên kết PR làm minh chứng.
 
-## Trạng thái và thứ tự làm
+## Đã xong và đã kiểm chứng
 
-| Hạng mục | Trạng thái |
+| Hạng mục | Kết quả |
 |---|---|
-| Mã C++, build, test, PCAM | Serial, Atomic, Local + Merge, Padded và Dot Product đã tích hợp. Bản Release sạch đã đạt 6/6 CTest. Chỉ mở lại phần này nếu phát hiện lỗi cụ thể. |
-| Runner và script vẽ | Đã có trong PR #9. Còn thiếu bằng chứng từng bin ở nhánh Histogram, thời gian cả tiến trình và thông tin build xác minh được. |
-| A — Histogram theo N, số luồng và phân phối | Toàn đã có bộ đo trên i5/GCC gồm 42 cấu hình, 210 lượt, 42 bản ghi thời gian tiến trình, 36 phép đối chiếu từng bin và biểu đồ. Gói A đang lưu trên máy Toàn, chờ kiểm chéo và đưa lên repo chính. |
-| B — Histogram theo số bin | Bộ Ryzen/MSVC của Quân đã có trong PR #10. B còn cần một bộ đo chính thức trên i5/GCC theo phương án dùng chung máy của nhóm. |
-| C — Tích vô hướng | Dũng đã có mã, test, CLI và PCAM. Còn phải đo và bàn giao C trên i5/GCC. |
+| Mã nguồn, build, test, PCAM | Serial, Atomic, Local + Merge, Padded và Dot Product đã tích hợp. Build Release sạch bằng CMake/Ninja đạt 6/6 CTest. |
+| Runner chung và script vẽ | PR #9 đã tích hợp. Chạy thử B ở N = 100.000 đủ 18 cấu hình, 90 lượt đo. Chạy thử C ở N = 1.000/10.000/100.000 đủ 12 cấu hình, 60 lượt đo. Đã tính lại thống kê từ CSV và tạo được biểu đồ cho cả hai. |
+| Kiểm đúng kết quả và số luồng | Runner chung đối chiếu kết quả Dot Product với Serial. Ca C yêu cầu 6 luồng, nhận 4, cho efficiency dùng đúng 4. Pilot C ở N = 10⁸ nhận đủ 6 luồng và khớp Serial. Với B, 12/12 phép so từng bin ở cấu hình nhỏ khớp khi gọi CLI riêng bằng `--mode all`. |
+| Thực nghiệm A trên i5/GCC | Toàn đã đo đủ 42 cấu hình, 210 lượt. Đã kiểm lại 42 bản ghi thời gian tiến trình, 36 phép đối chiếu toàn bộ histogram, thống kê và mã băm của executable/runtime. Đã vẽ lại biểu đồ từ CSV. Gói A đang lưu trên máy Toàn, chờ kiểm chéo và PR vào repo chính. |
+| Bộ B tham khảo trên Ryzen/MSVC | Quân đã lưu 24 cấu hình, 120 lượt tại PR #10, gồm cả Padded. Thống kê tính lại từ CSV khớp và đã tạo lại ba biểu đồ. Số liệu này thuộc đợt đo Ryzen. |
 
-Quân sửa runner B riêng và kiểm chéo A trong lúc Dũng hoàn thiện runner chung. Sau khi smoke test đạt, đặt lịch trên máy Toàn để đo B và C lần lượt. Có thể tiến hành C độc lập với việc sửa `run_exp_b.py`, miễn đường chạy C đáp ứng các tiêu chí dưới đây. Đề bài yêu cầu ghi môi trường đo. Việc dùng cùng máy cho A/B/C là quy ước của nhóm.
+Các lượt chạy thử B và C dùng để nghiệm thu quy trình. Cả hai đợt đo chính thức trên i5/GCC vẫn cần thực hiện theo quy ước cùng máy của nhóm.
 
-## Tạ Minh Quân — Thực nghiệm B và tổng hợp Histogram
+## Bắt buộc trước khi đo B hoặc C
 
-- [ ] **Sửa cách xử lý khi thiếu Serial trong runner B.** Trong `scripts/run_exp_b.py`, thay fallback lấy median của chính phương án song song làm baseline. Mục đích là tránh sinh speedup 1 và efficiency giả khi chỉ chọn Atomic hoặc Local. Chạy thử một cấu hình không có Serial và xác nhận runner báo thiếu baseline hoặc để trống cả hai chỉ số. Với cấu hình có Serial, tính lại một dòng để xác nhận baseline ghép đúng theo N, B, phân phối, seed và cùng đợt đo.
-- [ ] **Xác minh nguồn gốc bộ B trên Ryzen.** Tìm commit, executable đã dùng, log/cờ build thực tế và OpenMP runtime nếu còn bằng chứng. Ghi rõ các trường chưa xác minh được. Giữ bộ Ryzen/MSVC cùng dữ liệu gốc để tham khảo và ghi rõ môi trường khi trích dẫn. Bộ B trên i5 là nguồn dùng để tổng hợp cùng A.
-- [ ] **Đo B trên i5 bằng runner đã qua smoke test.** Dùng N = 100.000.000, B = 16/64/256, Uniform/Skewed, Serial một luồng và Atomic/Local yêu cầu sáu luồng. Seed 42, một warm-up, năm lượt đo hợp lệ mỗi cấu hình. Mục đích là khảo sát ảnh hưởng số bin với N và mức luồng cố định. Nghiệm thu đủ **18 cấu hình, 90 lượt đo**, baseline Serial riêng cho từng cặp B/phân phối và số luồng thực tế được ghi cho từng lượt. Ưu tiên chạy trọn B trong một đợt để dễ đối chiếu.
-- [ ] **Bàn giao bằng chứng đúng và dữ liệu B.** Dùng CLI `--mode all` trên cùng executable cho sáu cặp B/phân phối với p = 6. Lưu lệnh, mã thoát và hai dòng `match=1` cho từng cặp, tổng cộng 12 phép so sánh toàn bộ bin. Các lệnh đối chiếu nằm ngoài 90 lượt đo. Bàn giao raw CSV, summary CSV, 18 bản ghi thời gian tiến trình, metadata build/máy, log đối chiếu, biểu đồ và lệnh tái lập. Nếu dùng runner chung, Quân phụ trách kiểm đầu ra B và Dũng phụ trách bổ sung phần ghi bằng chứng dùng chung.
-- [ ] **Cập nhật hướng dẫn và biểu đồ Histogram A/B.** Chỉ định thư mục đo mới và đường dẫn summary/thư mục hình riêng trong ví dụ tái lập. Bỏ `--overwrite` khỏi ví dụ dùng thư mục kết quả mặc định. Tạo hình B từ CSV chính thức, ghi rõ N, B, phân phối, số luồng và đơn vị. Kiểm ít nhất một điểm trên hình B và tính lại một cấu hình A từ raw. Hiệu đính ghi chú phân tích đi kèm dữ liệu, nhất là nhận định về cache, băng thông, turbo hay false sharing. Trình bày tác động của tranh chấp bộ đếm như cách giải thích phù hợp với thiết kế, và ghi rõ các nguyên nhân chưa được đo.
-- [ ] **Cập nhật `CONTRIBUTIONS.md` trên repo chính sau khi có kết quả.** Ghi A đã đo, C đã bàn giao khi có bằng chứng, B nào dùng làm bộ chính thức, và các PR tích hợp runner/dữ liệu. Rà liên kết và đường dẫn tài liệu. Ghi nhận commit và review thực tế của từng người.
+- [ ] **Dũng chuẩn bị cách ghi hai phạm vi thời gian.** Giữ `time_ms` cho từng lượt thuật toán. Ghi thêm một thời gian toàn tiến trình cho mỗi lần gọi CLI đơn chế độ, gồm khởi động, sinh input, warm-up, các lượt đo, kiểm tra trong CLI, thu đầu ra và thoát. Ghi rõ số lượt đi kèm mỗi lần gọi. Tính speedup từ thời gian thuật toán và tách riêng các lệnh đối chiếu. Có thể bổ sung ngay trong runner hoặc dùng script ghi kèm đã kiểm thử.
+- [ ] **Người phụ trách từng đợt ghi nguồn gốc phép đo.** Lưu SHA mã nguồn, SHA runner nếu khác, định danh executable, tên và phiên bản compiler, OpenMP runtime, chế độ Release, cờ biên dịch thực tế, CPU, số lõi/luồng, RAM, hệ điều hành và lệnh chạy. Lấy cờ từ `compile_commands.json` hoặc log build. Đề bài yêu cầu ghi môi trường. Nhóm đã chốt i5-14400F, Windows 11, GCC 16.2.0/MinGW-w64, libgomp, CMake/Ninja Release và seed 42. Toàn điều phối lịch để B và C dùng máy lần lượt.
+- [ ] **Quân và Dũng chạy thử phần vừa bổ sung trên đường chạy mình dùng.** Dùng thư mục đầu ra mới, chạy tuần tự, giữ mã thoát và đối chiếu số lượt trong CSV. Xác nhận có một bản ghi thời gian tiến trình cho mỗi cấu hình đo. Kiểm một cấu hình bằng cách tính lại median, IQR, speedup từ Serial tương ứng và efficiency theo số luồng thực tế. Giữ số đo hợp lệ kể cả khi speedup dưới 1 hoặc efficiency vượt 100%.
 
-## Nguyễn Bá Dũng — Runner chung, tái lập và thực nghiệm C
+### Riêng B — Tạ Minh Quân
 
-- [ ] **Hoàn thiện kiểm chứng kết quả ở `scripts/run_bench.py`.** Với Histogram, chạy riêng `histogram_bench --mode all` một lần cho mỗi tổ hợp N, B, phân phối, seed và số luồng cần đối chiếu. Lưu lệnh, mã thoát và `match=1` của Atomic và Local. Mục đích là chứng minh khớp cả vector thay vì chỉ có tổng và bin 0. Với Dot Product, đối chiếu kết quả Serial và OpenMP trên cùng N/seed, giữ kết quả để người khác kiểm. Dùng các CLI hiện có.
-- [ ] **Ghi thời gian và nguồn gốc phép đo.** Giữ `time_ms` cho từng lượt thuật toán. Ghi thêm một thời gian toàn tiến trình cho mỗi lời gọi CLI đơn chế độ, gồm khởi động, sinh input, warm-up, các lượt đo, kiểm tra của CLI, thu đầu ra và thoát. Ghi số lượt để người đọc hiểu phạm vi. Thời gian này đứng riêng với các lượt thuật toán và các lệnh đối chiếu. Lưu SHA nguồn, định danh executable, CPU, RAM, hệ điều hành, compiler, OpenMP runtime và cấu hình Release. Lấy cờ thực tế từ `compile_commands.json` hoặc log build. Đổi nhãn `T_total` trên script vẽ ở những biểu đồ lấy median `time_ms` thành thời gian thuật toán.
-- [ ] **Nghiệm thu runner trước khi đo dài.** Chạy một cấu hình nhỏ cho mỗi bài với năm lượt đo sau warm-up. Xác nhận đúng số dòng, mã thoát, kết quả so khớp và số luồng thực tế. Nếu số luồng thực tế thay đổi trong một cấu hình, báo rõ và xử lý cấu hình đó trước khi tổng hợp. Kiểm một dòng summary bằng cách tính lại median, IQR, speedup và efficiency từ raw. Speedup dùng Serial tương ứng và efficiency dùng số luồng thực tế. Chạy lại script vẽ từ summary và đối chiếu ít nhất một điểm. Ghi hướng dẫn lệnh thật cho runner, thư mục đầu ra mới và dependency vẽ cần cài.
-- [ ] **Đo C trên i5.** Dùng N = 10⁶, 10⁷, 10⁸. Mỗi N chạy Serial và OpenMP reduction ở 1, 2, 6 luồng, seed 42, một warm-up, năm lượt đo hợp lệ. Mục đích là đo ảnh hưởng của N và số luồng lên phép reduction. Nghiệm thu **12 cấu hình, 60 lượt đo**; kết quả tích vô hướng khớp Serial theo từng N/seed, có 12 bản ghi thời gian tiến trình, raw/summary, metadata và biểu đồ. Thử trước N lớn nhất ở sáu luồng để xác nhận thời gian và RAM trên máy đo.
+- [ ] **Chuẩn bị cách lưu bằng chứng từng bin.** Runner chung đối chiếu `bin0` và tổng. Gọi `histogram_bench --mode all` trên cùng executable để so sánh toàn bộ histogram. Thử trước ở N nhỏ. Trong đợt B chính thức, lưu lệnh, mã thoát và hai dòng `match=1` cho từng cặp B/phân phối tại N chính thức và p = 6. Tổng cộng **12 phép so sánh Atomic/Local với Serial**. Có thể lưu log riêng hoặc tích hợp vào runner chung.
+- [ ] **Chọn đường đo B.** Dùng runner chung `--group B` với baseline Serial cho từng cặp B/phân phối. Nếu chọn `run_exp_b.py`, Quân cần sửa và thử ca thiếu baseline trước khi dùng. Tại `6878636`, chạy Atomic riêng ở 2 luồng cho ra speedup 1 và efficiency 0,5 do lấy median của Atomic thay baseline. Kết quả đúng khi thiếu Serial là báo lỗi rõ hoặc để trống cả hai chỉ số. Lỗi nằm ở runner riêng và bộ Ryzen đã lưu có baseline Serial. [Vị trí lỗi](https://github.com/PKT-zZ/parallel_computing-histogram/blob/68786364ec67b647285df6b89b6e06e54723ce52/scripts/run_exp_b.py#L326)
 
-## Nguyễn Khánh Toàn — Bàn giao A và kiểm chéo
+### Riêng C — Nguyễn Bá Dũng
 
-- [ ] **Chuẩn bị PR dữ liệu A trên repo chính.** Đưa các tệp raw, summary, thời gian tiến trình, metadata, log đối chiếu từng bin và hình vào thư mục A riêng. Kèm hướng dẫn tái lập dùng đường dẫn tương đối hoặc tham số và hai script bổ trợ nếu hướng dẫn dùng chúng. Giữ nguyên số đo, SHA nguồn và định danh executable đã ghi. Mục đích là để một thành viên khác chạy lại hoặc đối chiếu thống kê từ dữ liệu thật. Bản A hiện tại dùng runner gốc kèm script bổ trợ để đo toàn tiến trình và kiểm kết quả. Chỉ xem xét đo lại nếu phát hiện sai dữ liệu hoặc nhóm thay đổi điều kiện ảnh hưởng phép so sánh.
-- [ ] **Điều phối máy đo và kiểm chéo B/C.** Chốt lịch với Quân và Dũng để chạy tuần tự, xác nhận SHA/build thực tế trước khi đo, rồi đối chiếu ít nhất một cấu hình B và một cấu hình C từ raw với summary và biểu đồ. Mục đích là phát hiện nhầm baseline, thiếu lượt hoặc dùng sai đơn vị trước khi nhập dữ liệu lên repo.
-- [ ] **Tổng hợp `AI_USAGE.md`.** Mỗi người gửi công cụ, ngày dùng, mục đích, prompt chính, phần tiếp nhận/chỉnh sửa và cách kiểm chứng. Toàn ghi đúng việc AI hỗ trợ viết script bổ trợ, vận hành lệnh trên máy đo, kiểm tra, vẽ và soạn tài liệu A. Tệp này là sản phẩm bàn giao riêng theo đề bài.
+- [ ] **Xác nhận đường chạy C sau khi bổ sung thời gian tiến trình và metadata.** Giữ kiểm tra kết quả Serial/OpenMP theo N và seed sẵn có. Kiểm số luồng thực tế và dữ liệu xuất ra trong lượt chạy thử ở trên. Pilot tại N = 10⁸ đã đạt. C có thể bắt đầu ngay khi đường chạy C đáp ứng các điều kiện chung. Việc bổ sung đối chiếu bin và sửa runner B riêng thuộc đường chạy Histogram.
 
-## Cấu hình và lệnh chuẩn bị
+## Đo chính thức và chuẩn bị bàn giao
 
-Dùng i5-14400F, Windows 11, GCC 16.2.0/MinGW-w64, OpenMP 5.2 với libgomp, build Release bằng CMake/Ninja. Mốc nguồn đã dùng cho A là `6878636`. Nếu runner được sửa trên commit mới, ghi riêng SHA nguồn build executable và SHA runner thực tế. Có thể tiếp tục dùng cùng executable A nếu bản build, thuật toán và đầu vào đáp ứng ma trận. Trước khi chạy B/C, ghi thông tin toolchain và thiết lập OpenMP thực tế, đặt `OMP_DYNAMIC=FALSE`, tránh benchmark đồng thời và lưu kết quả vào thư mục mới.
+| Nhóm | Phụ trách | Cấu hình chính thức | Đầu ra tối thiểu |
+|---|---|---|---|
+| B | Tạ Minh Quân | N = 10⁸, B = 16/64/256, Uniform/Skewed, Serial 1 luồng, Atomic và Local yêu cầu 6 luồng | **18 cấu hình, 90 lượt đo, 18 bản ghi thời gian tiến trình và 12 phép đối chiếu toàn bộ bin.** |
+| C | Nguyễn Bá Dũng | N = 10⁶/10⁷/10⁸, một cấu hình Serial cho mỗi N, OpenMP reduction ở 1/2/6 luồng | **12 cấu hình, 60 lượt đo, 12 bản ghi thời gian tiến trình.** Kết quả OpenMP khớp Serial cùng N/seed. |
 
-Từ thư mục gốc repo chính, với hai executable đã build trong `build-release`, chạy thử ma trận bằng các tuỳ chọn có tại `6878636`. Đổi đường dẫn executable nếu dùng thư mục build khác.
+Dùng seed 42, một warm-up và năm lượt đo hợp lệ mỗi cấu hình. Quân và Dũng bàn giao `raw.csv`, `summary.csv`, metadata, thời gian tiến trình, minh chứng đối chiếu, biểu đồ từ CSV và lệnh tái lập. Dùng Serial cùng cấu hình và môi trường làm baseline. Khi số luồng thực tế khác yêu cầu, ghi rõ và tính efficiency theo số luồng thực tế.
+
+- [ ] **Toàn đưa bộ A đã đo lên repo chính.** Nhờ Quân kiểm chéo một cấu hình từ raw. Mở PR với dữ liệu, metadata, log từng bin, biểu đồ và hướng dẫn chạy dùng đường dẫn tương đối hoặc tham số. Kèm script đã dùng nếu hướng dẫn dựa vào chúng. Giữ số đo và định danh bản build. Việc bổ sung log vào runner hoặc sửa nhãn hình có thể thực hiện từ dữ liệu hiện có.
+- [ ] **Quân chốt phần Histogram A/B và tài liệu thực nghiệm.** Sửa lệnh tái lập B để chỉ định thư mục đo và thư mục hình mới. Bỏ `--overwrite` khỏi ví dụ dùng thư mục kết quả mặc định. Tạo hình và kiểm một điểm từ CSV chính thức. Nếu trích bộ Ryzen, ghi rõ môi trường và sửa tỷ lệ Local/Atomic thành khoảng **18,9–35,6 lần** theo CSV. Trình bày nhận định về cache, băng thông, turbo và false sharing dưới dạng giả thuyết khi thiếu phép đo trực tiếp.
+- [ ] **Dũng hoàn thiện hướng dẫn và biểu đồ.** Ghi lệnh build, chạy và vẽ, thư mục kết quả và dependency Matplotlib trong README. Sửa nhãn `T_total` trên hình dùng median `time_ms` thành thời gian thuật toán. Đối chiếu một điểm trên hình C với summary. Toàn kiểm chéo ít nhất một cấu hình B và một cấu hình C từ raw.
+- [ ] **Cả nhóm chốt hồ sơ ngoài báo cáo.** Quân cập nhật `CONTRIBUTIONS.md` theo kết quả, commit và review thực tế. Toàn tổng hợp `AI_USAGE.md` từ khai báo của từng người, gồm việc AI hỗ trợ viết script, vận hành lệnh và kiểm dữ liệu A. Một thành viên khác tác giả làm theo README từ checkout sạch để build Release, chạy CTest và tạo lại một biểu đồ. Chốt slide theo số liệu đã kiểm và diễn tập phần mỗi người phụ trách. Đưa A/B/C vào các thư mục riêng trên repo chính. Lưu build, executable, DLL, venv và toolchain trên máy.
+
+## Lệnh kiểm tra ma trận B/C
+
+Chạy từ thư mục gốc repo chính. Đổi đường dẫn executable theo thư mục build Release thực tế. Các tùy chọn dưới đây đã được kiểm tra với runner tại `6878636`.
 
 ```powershell
 $env:OMP_DYNAMIC = 'FALSE'
@@ -49,12 +54,10 @@ python -X utf8 scripts/run_bench.py --group B --sizes '100000000' --bins-list '1
 python -X utf8 scripts/run_bench.py --group C --sizes '1000000,10000000,100000000' --threads-list '1,2,6' --seed 42 --warmup 1 --reps 5 --dot-bin build-release/dot_product.exe --output-dir "results/exp_C_i5_$stamp" --if-exists error --dry-run
 ```
 
-Dry-run phải hiện 18 cấu hình B và 12 cấu hình C. Sau khi nghiệm thu chức năng ghi bằng chứng và metadata, bỏ `--dry-run` ở lệnh của nhóm cần đo. Khi vẽ bằng `scripts/plot_results.py`, chỉ định đúng `--group B` hoặc `--group C`, `--summary` và `--out-dir` của đợt đo tương ứng.
+Dry-run phải hiện 18 cấu hình B và 12 cấu hình C. Chỉ chạy chính thức khi đường đo đã lưu được thời gian tiến trình, metadata và bằng chứng tương ứng. Khi vẽ, chỉ định rõ `--group`, `--summary` và `--out-dir` cho đợt đo đang dùng.
 
-## Chốt bàn giao ngoài báo cáo
+## Tùy chọn
 
-- [ ] **Repo chính đủ để tái lập.** Dũng cập nhật README, Quân và Toàn đối chiếu liên kết tới kết quả. Có mã nguồn và CLI, build/test, dữ liệu A/B/C, script chạy và vẽ, metadata, minh chứng tính đúng đắn, giấy phép/nguồn thư viện ngoài nếu áp dụng. Đưa từng bộ dữ liệu lên qua PR của người phụ trách, chọn thư mục riêng cho A/B/C. Build, executable, DLL, venv và toolchain lưu trên máy.
-- [ ] **Kiểm tra từ checkout sạch.** Một người khác tác giả làm theo README để build Release, chạy CTest và tạo lại ít nhất một biểu đồ. Cả nhóm xác nhận đúng các liên kết và rà `AI_USAGE.md`, `CONTRIBUTIONS.md`. Mục đích là bảo đảm người chấm có thể chạy lại từ chính kho sẽ nộp.
-- [ ] **Chốt slide và diễn tập bảo vệ.** Thay số minh họa trên slide Histogram bằng các điểm đã kiểm từ A/B, ghi rõ cấu hình và đơn vị. Mỗi người chuẩn bị giải thích phần mình phụ trách, gồm tranh chấp khi cập nhật bin, cách đếm riêng rồi gộp, reduction, cách tính speedup/efficiency và giới hạn của phép đo. Dot Product vẫn có bộ kết quả và tài liệu tái lập riêng.
-
-Padded, profiling cache/CPU và xử lý tự động cache CMake khi đổi generator là phần tùy chọn. Khi đổi generator, dùng thư mục build mới.
+- **Xác minh sâu bộ Ryzen.** Tìm SHA, executable, cờ build và runtime nếu nhóm cần dùng bộ này để kết luận. Ghi rõ các trường chưa xác minh được. Việc này độc lập với đợt B trên i5.
+- **Sửa runner B riêng khi giữ làm công cụ tái lập.** Nếu đo B bằng runner chung, có thể xử lý `run_exp_b.py` riêng. Sửa lỗi baseline trước khi dùng lại runner đó để sinh số liệu.
+- **Mở rộng Padded, profiling cache/CPU và tự xử lý cache CMake khi đổi generator.** Chỉ làm nếu còn thời gian hoặc xuất hiện một câu hỏi cần phép đo bổ sung. Mã C++, test và PCAM đã đạt ở mốc kiểm định. Khi đổi generator, dùng thư mục build mới.
